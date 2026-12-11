@@ -1,7 +1,7 @@
 {
   "space_id": "7716500547204828356",
-  "generated_at": "2026-12-11 21:26:29",
-  "total_resources": 1054,
+  "generated_at": "2026-12-11 22:51:30",
+  "total_resources": 1055,
   "category_tree": [
     {
       "title": "软件程序",
@@ -11662,13 +11662,24 @@
               "children": [],
               "doc_count": 1,
               "url": "https://z17gtemh0z6.feishu.cn/wiki/WmZIwNCifiXPFVkadxqcaStqnub"
+            },
+            {
+              "title": "老金AI知识库（老铁点个赞谢谢）",
+              "node_token": "NZCywbny3iTumvkNxkEcsqb3nFd",
+              "node_type": "origin",
+              "obj_type": "docx",
+              "depth": 2,
+              "has_child": false,
+              "children": [],
+              "doc_count": 1,
+              "url": "https://z17gtemh0z6.feishu.cn/wiki/NZCywbny3iTumvkNxkEcsqb3nFd"
             }
           ],
-          "doc_count": 2,
+          "doc_count": 3,
           "url": "https://z17gtemh0z6.feishu.cn/wiki/IuxGwn3WdiY5VckCDaccbigQnTK"
         }
       ],
-      "doc_count": 3,
+      "doc_count": 4,
       "url": "https://z17gtemh0z6.feishu.cn/wiki/HkEvw5P7XicwtDkf19Cc91wmnxh"
     }
   ]
