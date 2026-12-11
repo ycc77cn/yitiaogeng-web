@@ -1,0 +1,686 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>壹条杠数字资产分享中心</title>
+<meta name="description" content="967 份资源自由分享。软件、教程、源码、网安工具、游戏、影音、设计模板。欢迎投稿。">
+<meta name="theme-color" content="#F2EDE3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23F2EDE3'/%3E%3Crect x='12' y='18' width='40' height='6' fill='%23B24E33'/%3E%3Crect x='12' y='30' width='17' height='6' fill='%2335312A'/%3E%3Crect x='35' y='30' width='17' height='6' fill='%2335312A'/%3E%3Crect x='12' y='42' width='17' height='6' fill='%2335312A'/%3E%3Crect x='35' y='42' width='17' height='6' fill='%2335312A'/%3E%3C/svg%3E">
+<style>
+/* ========= 基础 ========= */
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --bg:#F2EDE3;
+  --surface:#FFFFFF;
+  --ink:#35312A;
+  --ink-soft:#6B655B;
+  --ink-faint:#A9A397;
+  --border:rgba(53,49,42,.1);
+  --border-hover:rgba(53,49,42,.25);
+  --accent:#B24E33;
+  --accent-soft:rgba(178,78,51,.08);
+  --accent-ink:#8A3A24;
+  --mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
+  --serif:'Noto Serif SC','Source Han Serif SC',serif;
+  --sans:'Space Grotesk',system-ui,-apple-system,sans-serif;
+}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:400;line-height:1.6;-webkit-font-smoothing:antialiased}
+body{min-height:100vh;display:flex;flex-direction:column}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+
+/* ========= 顶部栏 ========= */
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:16px 28px;border-bottom:1px solid var(--border);
+  background:var(--surface);position:sticky;top:0;z-index:10;
+}
+.sidebar-search{
+  position:relative;display:flex;align-items:center;
+  margin:8px 10px 12px;padding:8px;border-radius:10px;
+  background:var(--bg);border:1px solid var(--border);
+}
+.sidebar-search:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft);background:var(--surface)}
+.sidebar-search .search-icon{position:absolute;left:12px;width:14px;height:14px;color:var(--ink-faint);pointer-events:none}
+.sidebar-search .search-input{
+  width:100%;padding:6px 28px 6px 32px;border:none;background:transparent;color:var(--ink);
+  font-size:13px;font-family:inherit;outline:none;
+}
+.sidebar-search .search-clear{
+  position:absolute;right:6px;width:18px;height:18px;border:none;background:none;
+  color:var(--ink-faint);font-size:13px;cursor:pointer;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+}
+.sidebar-search .search-clear:hover{background:var(--border-hover);color:var(--ink)}
+.search-hit{background:rgba(178,78,51,.15);padding:1px 3px;border-radius:2px}
+.search-breadcrumb{color:var(--ink-faint);font-size:11px;font-family:var(--mono);margin-left:8px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand-logo{width:36px;height:36px}
+.brand-name{font-family:var(--serif);font-weight:700;font-size:18px;letter-spacing:.02em}
+.brand-sub{font-family:var(--mono);font-size:11px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.08em}
+.top-actions{display:flex;gap:12px;align-items:center}
+.btn{
+  padding:10px 22px;border-radius:999px;font-size:13px;font-weight:500;
+  transition:all .18s ease;border:1px solid var(--border);background:var(--surface);color:var(--ink);
+}
+.btn:hover{border-color:var(--border-hover);transform:translateY(-1px)}
+.btn-primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn-primary:hover{background:var(--accent);border-color:var(--accent)}
+
+/* ========= 主体布局 ========= */
+.main{flex:1;display:grid;grid-template-columns:340px 1fr;min-height:0}
+
+/* ========= 左侧分类树 ========= */
+.sidebar{
+  border-right:1px solid var(--border);background:var(--bg);
+  overflow-y:auto;padding:20px 0;position:sticky;top:68px;height:calc(100vh - 68px);
+}
+.tree-root{padding:0}
+.tree{list-style:none;margin:0;padding-left:0}
+.tree ul{list-style:none;margin:0;padding-left:18px;border-left:1px dashed var(--border)}
+
+.node{user-select:none}
+.node-row{
+  display:flex;align-items:center;gap:6px;
+  padding:6px 14px;cursor:pointer;font-size:13.5px;
+  transition:background .12s;border-radius:0;
+}
+.node-row:hover{background:var(--accent-soft)}
+.node-row.active{background:var(--accent-soft);color:var(--accent-ink);font-weight:500}
+.toggle{
+  width:14px;height:14px;flex-shrink:0;display:flex;align-items:center;justify-content:center;
+  color:var(--ink-faint);font-size:10px;transition:transform .18s;
+}
+.toggle.expanded{transform:rotate(90deg)}
+.toggle.leaf{visibility:hidden}
+.icon{
+  width:12px;height:12px;flex-shrink:0;border-radius:2px;
+  border:1px solid var(--border);
+}
+.node-row.active .icon{border-color:var(--accent);background:var(--accent-soft)}
+.node-title{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.node-count{
+  font-family:var(--mono);font-size:11px;color:var(--ink-faint);
+  padding:1px 7px;border-radius:10px;background:rgba(53,49,42,.06);flex-shrink:0;
+}
+.node-row.active .node-count{background:var(--accent);color:#fff}
+.children{display:none}
+.children.open{display:block}
+
+.tree-head{
+  padding:4px 14px 10px;font-family:var(--mono);font-size:10.5px;
+  color:var(--ink-faint);text-transform:uppercase;letter-spacing:.1em;
+}
+.tree-summary{
+  margin:0 14px 16px;padding:10px 12px;border-radius:6px;
+  background:var(--surface);border:1px solid var(--border);
+  font-size:12px;color:var(--ink-soft);font-family:var(--mono);
+}
+.tree-summary strong{color:var(--accent);font-weight:500}
+
+/* ========= 右侧内容区 ========= */
+.content{padding:36px 48px;background:var(--surface);overflow-y:auto;min-height:calc(100vh - 68px)}
+.breadcrumb{
+  font-family:var(--mono);font-size:11px;color:var(--ink-faint);
+  margin-bottom:14px;letter-spacing:.04em;text-transform:uppercase;
+}
+.breadcrumb span{color:var(--ink-soft)}
+.breadcrumb .sep{opacity:.4;margin:0 5px}
+
+.node-header{margin-bottom:28px}
+.node-title-lg{
+  font-family:var(--serif);font-weight:700;font-size:clamp(28px,4vw,44px);
+  letter-spacing:-.02em;line-height:1.1;margin:0 0 10px;
+}
+.node-meta{
+  display:flex;gap:14px;align-items:center;font-size:12px;color:var(--ink-soft);font-family:var(--mono);
+}
+.node-meta .pill{
+  padding:3px 10px;border-radius:999px;border:1px solid var(--border);
+}
+.node-link{
+  display:inline-flex;align-items:center;gap:6px;margin-top:14px;
+  font-size:13px;color:var(--accent);font-family:var(--mono);
+  border-bottom:1px dashed var(--accent);padding-bottom:2px;
+}
+.node-link:hover{color:var(--accent-ink);border-color:var(--accent-ink)}
+
+.section-title{
+  font-family:var(--mono);font-size:11px;color:var(--ink-faint);
+  text-transform:uppercase;letter-spacing:.12em;margin:32px 0 12px;
+}
+
+.doc-list{list-style:none;margin:0;padding:0}
+.doc-list li{
+  padding:12px 16px;border:1px solid var(--border);border-radius:8px;
+  margin-bottom:8px;background:var(--bg);
+  display:flex;align-items:center;gap:10px;
+  transition:border-color .15s,background .15s;
+}
+.doc-list li:hover{border-color:var(--border-hover);background:#fff}
+.doc-list .doc-icon{
+  width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0;
+}
+.doc-list a{flex:1;font-size:13.5px;color:var(--ink);font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.doc-list a:hover{color:var(--accent)}
+.doc-list .doc-arrow{font-size:14px;color:var(--ink-faint);flex-shrink:0}
+
+.empty-state{
+  text-align:center;padding:80px 20px;color:var(--ink-faint);
+  font-family:var(--mono);font-size:13px;
+}
+.empty-state .big{font-size:48px;margin-bottom:16px;opacity:.3}
+
+/* ========= 底部 ========= */
+.footer{
+  padding:18px 28px;border-top:1px solid var(--border);
+  background:var(--surface);font-size:12px;color:var(--ink-faint);
+  text-align:center;
+}
+.footer .beian{margin-top:4px}
+.footer .beian a{color:var(--ink-soft);border-bottom:1px dashed var(--ink-faint)}
+
+/* ========= 响应式 ========= */
+@media(max-width:768px){
+  .main{grid-template-columns:1fr}
+  .sidebar{position:static;height:auto;border-right:none;border-bottom:1px solid var(--border)}
+  .content{padding:24px 20px}
+  .topbar{padding:12px 16px}
+}
+
+/* ========= 固定条目（合作伙伴） ========= */
+.tree-fixed{margin-top:auto;padding:12px 0;border-top:1px solid var(--border)}
+.fixed-item{display:flex;align-items:center;gap:8px;padding:10px 14px;cursor:pointer;color:var(--ink-faint);font-size:13px;border-radius:0 8px 8px 0;transition:background .15s}
+.fixed-item:hover{background:var(--border-hover);color:var(--ink)}
+.fixed-item[data-active="true"]{background:var(--accent-soft);color:var(--accent);font-weight:500}
+.fixed-icon{font-size:14px}
+.fixed-label{flex:1}
+.fixed-arrow{opacity:.5;font-size:12px}
+.partners-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-top:16px}
+.partner-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px;transition:transform .15s,box-shadow .15s;display:flex;flex-direction:column;gap:12px;text-decoration:none;color:inherit;cursor:pointer}
+.partner-card:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,0,0,.06);text-decoration:none}
+.partner-logo{width:40px;height:40px;border-radius:8px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:var(--border-hover);overflow:hidden}
+.partner-logo img{width:100%;height:100%;object-fit:contain}
+.partner-logo-placeholder{font-size:14px;font-weight:600;color:var(--ink-faint);letter-spacing:.5px}
+.partner-top{display:flex;align-items:center;gap:12px}
+.partner-card h3{font-size:15px;margin:0;color:var(--ink)}
+.partner-card p{font-size:13px;color:var(--ink-faint);margin:0;line-height:1.6}
+</style>
+</head>
+<body>
+
+<!-- 顶部栏 -->
+<header class="topbar">
+  <div class="brand">
+    <svg class="brand-logo" viewBox="0 0 64 64" fill="none">
+      <rect width="64" height="64" fill="#F2EDE3"/>
+      <rect x="12" y="18" width="40" height="6" fill="#B24E33"/>
+      <rect x="12" y="30" width="17" height="6" fill="#35312A"/>
+      <rect x="35" y="30" width="17" height="6" fill="#35312A"/>
+      <rect x="12" y="42" width="17" height="6" fill="#35312A"/>
+      <rect x="35" y="42" width="17" height="6" fill="#35312A"/>
+    </svg>
+    <div>
+      <div class="brand-name">壹条杠</div>
+      <div class="brand-sub">Digital Asset Hub</div>
+    </div>
+  </div>
+  <div class="top-actions">
+    <a class="btn" href="https://z17gtemh0z6.feishu.cn/wiki/space/7716500547204828356" target="_blank" rel="noopener">进入飞书知识库 →</a>
+    <a class="btn btn-primary" href="https://z17gtemh0z6.feishu.cn/share/base/shrcnYFLZO32A2Aho05SBj4QOFe" target="_blank" rel="noopener">去投稿</a>
+  </div>
+</header>
+
+<!-- 主体 -->
+<main class="main">
+  <!-- 左侧分类树 -->
+  <aside class="sidebar">
+    <div class="tree-head">分类 · Categories</div>
+    <div class="tree-summary">
+      当前共 <strong id="totalCount">—</strong> 份资源 · <strong id="catCount">—</strong> 个分类
+    </div>
+    <div class="sidebar-search">
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="searchInput" class="search-input" type="text" placeholder="搜索资源 / 技能 / 工具…" autocomplete="off">
+      <button id="searchClear" class="search-clear" style="display:none" title="清除">×</button>
+    </div>
+    <ul class="tree tree-root" id="treeRoot"><!-- JS 注入 --></ul>
+
+    <!-- 固定条目：合作伙伴（不走飞书数据） -->
+    <div class="tree-fixed">
+      <div class="fixed-item" id="partnersBtn" data-active="false">
+        <span class="fixed-icon">🤝</span>
+        <span class="fixed-label">合作伙伴</span>
+        <span class="fixed-arrow">›</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- 右侧内容 -->
+  <section class="content" id="contentArea">
+    <!-- JS 注入 -->
+  </section>
+</main>
+
+<!-- 底部 -->
+<footer class="footer">
+  <div style="font-family:var(--serif);font-weight:600;font-size:13px;color:var(--ink);margin-bottom:4px">艮 · GEN · 山止于此</div>
+  <div>© 2026 壹条杠数字资产分享中心 · 资源免费分享，版权归原作者所有</div>
+  <div class="beian">
+    <!-- 公安备案盾牌图标 -->
+    <img src="police-beian.png" width="14" height="14" alt="" style="vertical-align:-2px;margin-right:4px;opacity:.85">
+    <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">冀ICP备2026001000号</a>
+  </div>
+</footer>
+
+<script>
+/* ========= 数据加载 ========= */
+const TREE_DATA_URL = 'public/resources.json';
+let treeData = null;
+let userData = null;
+let allFlat = [];  // 拍平所有节点，方便查找
+
+fetch(TREE_DATA_URL).then(r => r.json()).then(data => {
+  treeData = data.category_tree;
+  userData = data.user_tree;
+  flatten(treeData);
+  document.getElementById('totalCount').textContent = data.total_resources;
+  document.getElementById('catCount').textContent = countCats(treeData);
+  renderTree();
+  // 默认选中第一个 L1 节点
+  if (treeData.length > 0) selectNode(treeData[0]);
+}).catch(err => {
+  document.getElementById('treeRoot').innerHTML =
+    '<li style="padding:20px;color:#A9A397;font-size:12px">加载失败：' + err.message + '</li>';
+});
+
+/* ========= 工具 ========= */
+function flatten(nodes) {
+  nodes.forEach(n => {
+    allFlat.push(n);
+    if (n.children && n.children.length) flatten(n.children);
+  });
+}
+// 只数有子节点的分类节点（不算叶子文档）
+function countCats(nodes) {
+  let c = 0;
+  nodes.forEach(n => {
+    if (n.children && n.children.length > 0) {
+      c++;
+      c += countCats(n.children);
+    }
+  });
+  return c;
+}
+function findNodeByToken(token) {
+  return allFlat.find(n => n.node_token === token);
+}
+
+/* ========= 渲染分类树 ========= */
+function renderTree() {
+  const root = document.getElementById('treeRoot');
+  root.innerHTML = treeData.map(n => renderTreeNode(n)).join('');
+  // 绑定点击
+  root.querySelectorAll('.node-row').forEach(row => {
+    row.addEventListener('click', e => {
+      e.stopPropagation();
+      const node = allFlat.find(n => n.node_token === row.dataset.token);
+      selectNode(node);
+      // 展开/收起
+      if (node.children && node.children.length) {
+        const children = document.querySelector(`.children[data-parent="${node.node_token}"]`);
+        const toggle = row.querySelector('.toggle');
+        if (children) {
+          children.classList.toggle('open');
+          toggle.classList.toggle('expanded');
+        }
+      }
+    });
+  });
+  // 默认展开第一个 L1
+  if (treeData.length > 0) {
+    const first = treeData[0];
+    const children = document.querySelector(`.children[data-parent="${first.node_token}"]`);
+    const row = document.querySelector(`.node-row[data-token="${first.node_token}"] .toggle`);
+    if (children) children.classList.add('open');
+    if (row) row.classList.add('expanded');
+  }
+}
+
+function renderTreeNode(node) {
+  const hasChildren = node.children && node.children.length > 0;
+  const docCount = countDocs(node);
+  const toggleIcon = hasChildren ? '▶' : '';
+  return `
+    <li class="node">
+      <div class="node-row" data-token="${node.node_token}">
+        <span class="toggle ${hasChildren ? '' : 'leaf'}">${toggleIcon}</span>
+        <span class="icon"></span>
+        <span class="node-title">${escapeHtml(node.title)}</span>
+        <span class="node-count">${docCount}</span>
+      </div>
+      ${hasChildren ? `<ul class="children" data-parent="${node.node_token}">${node.children.map(c => renderTreeNode(c)).join('')}</ul>` : ''}
+    </li>
+  `;
+}
+
+function countDocs(node) {
+  // 如果 node.doc_count 有值且 > 0，用它；否则递归数叶子 docx
+  if (node.doc_count && node.doc_count > 0) return node.doc_count;
+  if (!node.children || !node.children.length) return 0;
+  let c = 0;
+  node.children.forEach(n => {
+    if (!n.children || !n.children.length) c += 1;
+    else c += countDocs(n);
+  });
+  return c;
+}
+
+/* ========= 选中节点 → 渲染右侧 ========= */
+function selectNode(node) {
+  // 点目录树时自动清空搜索框
+  const input = document.getElementById('searchInput');
+  const clear = document.getElementById('searchClear');
+  if (input && input.value.trim()) {
+    input.value = '';
+    clear.style.display = 'none';
+  }
+  // 取消合作伙伴高亮
+  const pb = document.getElementById('partnersBtn');
+  if (pb) pb.dataset.active = 'false';
+  // 清除 active
+  document.querySelectorAll('.node-row.active').forEach(r => r.classList.remove('active'));
+  // 设置 active
+  const row = document.querySelector(`.node-row[data-token="${node.node_token}"]`);
+  if (row) row.classList.add('active');
+
+  const area = document.getElementById('contentArea');
+  const breadcrumb = buildBreadcrumb(node);
+  const docCount = countDocs(node);
+  const childDocs = getDirectChildDocs(node);
+  const childCats = getDirectChildCats(node);
+
+  area.innerHTML = `
+    <nav class="breadcrumb">${breadcrumb}</nav>
+
+    <div class="node-header">
+      <h1 class="node-title-lg">${escapeHtml(node.title)}</h1>
+      <div class="node-meta">
+        <span class="pill">${docCount} 份资源</span>
+        <span class="pill">${childCats.length} 个子分类</span>
+        ${node.children && node.children.length > 0 ? `<span class="pill">${node.children.length} 个子节点</span>` : ''}
+      </div>
+      <a class="node-link" href="${node.url}" target="_blank" rel="noopener">在飞书知识库中查看 →</a>
+    </div>
+
+    ${childCats.length > 0 ? `
+      <div class="section-title">子分类 · ${childCats.length}</div>
+      <ul class="doc-list">
+        ${childCats.map(c => `
+          <li class="cat-item" style="cursor:pointer" data-token="${c.node_token}">
+            <span class="doc-icon" style="background:#35312A"></span>
+            <a href="javascript:void(0)">${escapeHtml(c.title)} <span style="color:#A9A397;font-size:11px;font-family:var(--mono);margin-left:6px">(${countDocs(c)})</span></a>
+            <span class="doc-arrow">▶</span>
+          </li>
+        `).join('')}
+      </ul>
+    ` : ''}
+
+    ${childDocs.length > 0 ? `
+      <div class="section-title">资源文档 · ${childDocs.length}</div>
+      <ul class="doc-list">
+        ${childDocs.map(d => `
+          <li>
+            <span class="doc-icon"></span>
+            <a href="${d.url}" target="_blank" rel="noopener">${escapeHtml(d.title)}</a>
+            <span class="doc-arrow">↗</span>
+          </li>
+        `).join('')}
+      </ul>
+    ` : ''}
+
+    ${childDocs.length === 0 && childCats.length === 0 ? `
+      <div class="empty-state">
+        <div class="big">∅</div>
+        这个分类下暂时没有资源<br>
+        可以去投稿分享，或在飞书中查看介绍
+      </div>
+    ` : ''}
+  `;
+
+  // 绑定子分类点击
+  area.querySelectorAll('.cat-item').forEach(li => {
+    li.addEventListener('click', () => {
+      const n = findNodeByToken(li.dataset.token);
+      if (n) {
+        selectNode(n);
+        // 展开左侧对应 children
+        const childrenEl = document.querySelector(`.children[data-parent="${n.node_token}"]`);
+        const rowEl = document.querySelector(`.node-row[data-token="${n.node_token}"] .toggle`);
+        if (childrenEl) childrenEl.classList.add('open');
+        if (rowEl) rowEl.classList.add('expanded');
+      }
+    });
+  });
+}
+
+/* ========= 辅助 ========= */
+function buildBreadcrumb(node) {
+  // 从根到当前的路径
+  const path = [];
+  function walk(nodes) {
+    for (const n of nodes) {
+      path.push(n);
+      if (n.node_token === node.node_token) return true;
+      if (n.children && walk(n.children)) return true;
+      path.pop();
+    }
+    return false;
+  }
+  walk(treeData);
+  return path.map((p, i) =>
+    `<span>${escapeHtml(p.title)}</span>${i < path.length - 1 ? '<span class="sep">›</span>' : ''}`
+  ).join('');
+}
+
+function getDirectChildDocs(node) {
+  // 直接子节点中没有 children 或 obj_type=docx 的
+  if (!node.children) return [];
+  return node.children.filter(c => !c.children || c.children.length === 0);
+}
+
+function getDirectChildCats(node) {
+  // 直接子节点中有 children 的
+  if (!node.children) return [];
+  return node.children.filter(c => c.children && c.children.length > 0);
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+/* ========= 搜索 ========= */
+let lastSearch = '';
+function getPath(token) {
+  // 返回从根到该节点的路径字符串
+  const path = [];
+  function walk(nodes) {
+    for (const n of nodes) {
+      path.push(n.title);
+      if (n.node_token === token) return true;
+      if (n.children && walk(n.children)) return true;
+      path.pop();
+    }
+    return false;
+  }
+  walk(treeData);
+  return path.join(' / ');
+}
+function highlight(text, kw) {
+  if (!kw) return escapeHtml(text);
+  const safe = escapeHtml(text);
+  const re = new RegExp('(' + kw.replace(/[.*+?^${}()|[\]\\]/g,'\\$&') + ')', 'ig');
+  return safe.replace(re, '<mark class="search-hit">$1</mark>');
+}
+function doSearch(kw) {
+  kw = kw.trim();
+  const clear = document.getElementById('searchClear');
+  if (!kw) {
+    clear.style.display = 'none';
+    // 恢复默认视图
+    if (treeData.length > 0) selectNode(treeData[0]);
+    // 恢复左侧树
+    const root = document.getElementById('treeRoot');
+    root.innerHTML = treeData.map(n => renderTreeNode(n)).join('');
+    root.querySelectorAll('.node-row').forEach(row => {
+      row.addEventListener('click', e => {
+        e.stopPropagation();
+        const node = allFlat.find(n => n.node_token === row.dataset.token);
+        selectNode(node);
+        if (node.children && node.children.length) {
+          const children = document.querySelector(`.children[data-parent="${node.node_token}"]`);
+          const toggle = row.querySelector('.toggle');
+          if (children) { children.classList.toggle('open'); toggle.classList.toggle('expanded'); }
+        }
+      });
+    });
+    return;
+  }
+  clear.style.display = 'block';
+  // 搜索 allFlat（所有节点），然后按 has_child 拆成【分类节点】和【资源文档】
+  const all = allFlat.filter(n => n.title.toLowerCase().includes(kw.toLowerCase()));
+  const cats = all.filter(n => n.children && n.children.length > 0);
+  const docs = all.filter(n => !n.children || n.children.length === 0);
+  // 渲染搜索结果到右侧
+  const area = document.getElementById('contentArea');
+  const catHTML = cats.length > 0 ? `
+    <div class="section-title">分类节点 · ${cats.length}</div>
+    <ul class="doc-list">
+      ${cats.map(r => `
+        <li class="cat-item" style="cursor:pointer" data-token="${r.node_token}">
+          <span class="doc-icon" style="background:#35312A"></span>
+          <div style="flex:1;min-width:0">
+            <a href="javascript:void(0)" style="font-weight:500">${highlight(r.title, kw)}</a>
+            <span class="search-breadcrumb">${escapeHtml(getPath(r.node_token))}</span>
+          </div>
+          <span style="color:var(--ink-faint);font-size:11px;font-family:var(--mono);margin-left:8px">(${countDocs(r)})</span>
+          <span class="doc-arrow">▶</span>
+        </li>
+      `).join('')}
+    </ul>` : '';
+  const docHTML = docs.length > 0 ? `
+    <div class="section-title">资源文档 · ${docs.length}</div>
+    <ul class="doc-list">
+      ${docs.map(r => `
+        <li>
+          <span class="doc-icon"></span>
+          <div style="flex:1;min-width:0">
+            <a href="${r.url}" target="_blank" rel="noopener" style="font-weight:500">${highlight(r.title, kw)}</a>
+            <span class="search-breadcrumb">${escapeHtml(getPath(r.node_token))}</span>
+          </div>
+          <span class="doc-arrow">↗</span>
+        </li>
+      `).join('')}
+    </ul>` : '';
+  const areaInner = `
+    <nav class="breadcrumb">搜索结果 · 匹配「${escapeHtml(kw)}」</nav>
+    <div class="node-header" style="border-bottom:none;padding-bottom:8px">
+      <h1 class="node-title-lg" style="font-size:22px">${all.length > 0 ? `找到 ${cats.length + docs.length} 份（${cats.length} 个分类 + ${docs.length} 个文档）` : '没找到相关资源'}</h1>
+      <p style="color:var(--ink-soft);font-size:13px;margin-top:4px">${all.length > 0 ? '点分类进入该节点，点文档直接跳转飞书' : '试试换个关键词，或浏览左侧分类'}</p>
+    </div>
+    ${catHTML}${docHTML}
+  `;
+  area.innerHTML = areaInner;
+  // 绑定分类节点点击 → 在右侧展开
+  area.querySelectorAll('.cat-item').forEach(li => {
+    li.addEventListener('click', () => {
+      const n = findNodeByToken(li.dataset.token);
+      if (n) {
+        selectNode(n);
+        const childrenEl = document.querySelector(`.children[data-parent="${n.node_token}"]`);
+        const rowEl = document.querySelector(`.node-row[data-token="${n.node_token}"] .toggle`);
+        if (childrenEl) childrenEl.classList.add('open');
+        if (rowEl) rowEl.classList.add('expanded');
+      }
+    });
+  });
+  // 左侧树恢复默认（不做过滤，避免改现有交互太多）
+  renderTree();
+}
+// 绑定搜索框
+document.addEventListener('DOMContentLoaded', () => {
+  const input = document.getElementById('searchInput');
+  const clear = document.getElementById('searchClear');
+  let timer = null;
+  input.addEventListener('input', e => {
+    clear.style.display = e.target.value.trim() ? 'block' : 'none';
+    clearTimeout(timer);
+    timer = setTimeout(() => doSearch(e.target.value), 150);
+  });
+  input.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { input.value = ''; doSearch(''); input.blur(); }
+  });
+  clear.addEventListener('click', () => { input.value = ''; doSearch(''); input.focus(); });
+
+  // 合作伙伴按钮
+  document.getElementById('partnersBtn').addEventListener('click', () => {
+    showPartners();
+  });
+});
+
+/* ========= 合作伙伴 ========= */
+function showPartners() {
+  // 清除搜索
+  const input = document.getElementById('searchInput');
+  const clear = document.getElementById('searchClear');
+  if (input.value) { input.value = ''; clear.style.display = 'none'; }
+
+  // 高亮固定条目
+  document.getElementById('partnersBtn').dataset.active = 'true';
+  // 取消树节点高亮
+  document.querySelectorAll('.node-row.active').forEach(r => r.classList.remove('active'));
+
+  const area = document.getElementById('contentArea');
+  area.innerHTML = `
+    <div class="breadcrumb"><span>合作伙伴</span></div>
+    <h1 class="page-title">🤝 合作伙伴</h1>
+    <p class="page-desc">一起玩的朋友，互惠互利，共同成长。</p>
+    <div class="partners-grid">
+      ${PARTNERS.map(p => `
+        <a class="partner-card" href="${p.url}" target="_blank" rel="noopener">
+          <div class="partner-top">
+            <div class="partner-logo">
+              ${p.logo
+                ? `<img src="${p.logo}" alt="${p.name}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><span class="partner-logo-placeholder" style="display:none">${escapeHtml((p.name||'').slice(0,1))}</span>`
+                : `<span class="partner-logo-placeholder">${escapeHtml((p.name||'').slice(0,1))}</span>`
+              }
+            </div>
+            <h3>${escapeHtml(p.name)}</h3>
+          </div>
+          <p>${escapeHtml(p.desc)}</p>
+        </a>
+      `).join('')}
+    </div>
+  `;
+}
+
+// 合作伙伴数据（硬编码，不走飞书）
+const PARTNERS = [
+  {
+    name: 'B站 · 疯狂的杨CC',
+    desc: '壹条杠数字资产分享中心创始人，Trae Fellow，邯郸AI星火荟联合发起人。',
+    url: 'https://space.bilibili.com/500076166?spm_id_from=333.1007.0.0',
+    logo: 'https://www.bilibili.com/favicon.ico'
+  },
+  {
+    name: '朝阳云',
+    desc: '便宜好用的服务器购买渠道，同时也是本站的站点服务商。',
+    url: 'https://cdse888.cn/',
+    logo: ''  // 正在迭代，暂无 logo
+  },
+  // 未来追加合作伙伴直接在这追加
+];
+</script>
+</body>
+</html>

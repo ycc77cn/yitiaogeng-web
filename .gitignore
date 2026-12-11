@@ -1,0 +1,50 @@
+# 依赖
+node_modules/
+.pnpm-store/
+
+# Nuxt 产物（静态站不用这些）
+.nuxt/
+.output/
+dist/
+data/
+assets/
+components/
+pages/
+server/
+public/nuxt/
+.data/
+
+# Nuxt 源码（静态站只用 standalone.html）
+app.vue
+nuxt.config.ts
+package.json
+pnpm-lock.yaml
+tsconfig.json
+vite.config.*
+
+# 临时脚本（本地开发用，不推）
+_test_*.py
+_check_*.py
+_count_*.py
+_find_*.py
+_fix_*.py
+_list_*.py
+_locate*.py
+_apply_*.py
+_phase*.py
+_rename*.py
+_cat_*.json
+_count_*.json
+_before_export.json
+
+# editor
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# env
+.env
+.env.*
+_rename_plan.json
+_rename_results.json
