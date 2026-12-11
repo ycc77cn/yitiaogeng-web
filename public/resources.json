@@ -1,6 +1,6 @@
 {
   "space_id": "7716500547204828356",
-  "generated_at": "2026-12-11 22:51:30",
+  "generated_at": "2026-12-12 00:43:15",
   "total_resources": 1055,
   "category_tree": [
     {
@@ -7629,7 +7629,7 @@
                   "url": "https://z17gtemh0z6.feishu.cn/wiki/ADQEwcJKdi3jV9kasTlc1UQ8nib"
                 },
                 {
-                  "title": "stitch-skills",
+                  "title": "stitch-skills-AI 编程助手的前端审美 Skill 包——解决 AI 生成的 UI 模板脸问题，强制输出有品味的代码",
                   "node_token": "AViGwoysLipRpKkaqbScxAeWnII",
                   "node_type": "origin",
                   "obj_type": "docx",
@@ -7640,7 +7640,7 @@
                   "url": "https://z17gtemh0z6.feishu.cn/wiki/AViGwoysLipRpKkaqbScxAeWnII"
                 },
                 {
-                  "title": "novel-to-game",
+                  "title": "novel-to-game-把 AI 写的小说大纲自动转成 2D 游戏美术 + 剧情对话框——输入文字剧情，输出可玩的像素风独立游戏原型",
                   "node_token": "SmiSwzdcMih4zCkE5gwcZTgQnke",
                   "node_type": "origin",
                   "obj_type": "docx",
