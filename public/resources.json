@@ -1,7 +1,7 @@
 {
   "space_id": "7716500547204828356",
-  "generated_at": "2026-12-12 00:43:15",
-  "total_resources": 1055,
+  "generated_at": "2026-12-12 14:12:21",
+  "total_resources": 1059,
   "category_tree": [
     {
       "title": "软件程序",
@@ -10326,18 +10326,63 @@
               "url": "https://z17gtemh0z6.feishu.cn/wiki/KuK1w18oaiNpOQkc5p9cvyLOnxc"
             },
             {
-              "title": "WorkBuddy办公提效入门课，从基础操作到自动化员工，打造专属AI助手，轻松落地AI提效",
-              "node_token": "B4LUwRaE6i6XLMkuEA4cP818nUb",
+              "title": "WorkBuddy办公助手",
+              "node_token": "Zu77wWFVvieVyPkwtbucBauMnxb",
               "node_type": "origin",
               "obj_type": "docx",
               "depth": 2,
-              "has_child": false,
-              "children": [],
-              "doc_count": 1,
-              "url": "https://z17gtemh0z6.feishu.cn/wiki/B4LUwRaE6i6XLMkuEA4cP818nUb"
+              "has_child": true,
+              "children": [
+                {
+                  "title": "WorkBuddy办公提效入门课，从基础操作到自动化员工，打造专属AI助手，轻松落地AI提效",
+                  "node_token": "B4LUwRaE6i6XLMkuEA4cP818nUb",
+                  "node_type": "origin",
+                  "obj_type": "docx",
+                  "depth": 3,
+                  "has_child": false,
+                  "children": [],
+                  "doc_count": 1,
+                  "url": "https://z17gtemh0z6.feishu.cn/wiki/B4LUwRaE6i6XLMkuEA4cP818nUb"
+                },
+                {
+                  "title": "WorkBuddy办公教程，用AI提升日常办公效率-视频教程",
+                  "node_token": "A028wbkCmi2RYWkBy9Cc6dwEnLf",
+                  "node_type": "origin",
+                  "obj_type": "docx",
+                  "depth": 3,
+                  "has_child": false,
+                  "children": [],
+                  "doc_count": 1,
+                  "url": "https://z17gtemh0z6.feishu.cn/wiki/A028wbkCmi2RYWkBy9Cc6dwEnLf"
+                },
+                {
+                  "title": "WorkBuddy从入门到精通操作手册，小白也能快速上手-操作手册",
+                  "node_token": "ZVQNwJHX7ihnHukfeAxciVc3ngf",
+                  "node_type": "origin",
+                  "obj_type": "docx",
+                  "depth": 3,
+                  "has_child": false,
+                  "children": [],
+                  "doc_count": 1,
+                  "url": "https://z17gtemh0z6.feishu.cn/wiki/ZVQNwJHX7ihnHukfeAxciVc3ngf"
+                },
+                {
+                  "title": "WorkBuddy财务自动化课程，用AI提升财务工作效率-视频教程",
+                  "node_token": "R6mcw0FP1iwSLbkclWMcNXPKnRH",
+                  "node_type": "origin",
+                  "obj_type": "docx",
+                  "depth": 3,
+                  "has_child": false,
+                  "children": [],
+                  "doc_count": 1,
+                  "url": "https://z17gtemh0z6.feishu.cn/wiki/R6mcw0FP1iwSLbkclWMcNXPKnRH"
+                }
+              ],
+              "doc_count": 5,
+              "url": "https://z17gtemh0z6.feishu.cn/wiki/Zu77wWFVvieVyPkwtbucBauMnxb"
             }
           ],
-          "doc_count": 11,
+          "doc_count": 15,
           "url": "https://z17gtemh0z6.feishu.cn/wiki/MB6nwr5OQiVtddkDivQcXucWn5e"
         },
         {
@@ -10574,7 +10619,7 @@
           "url": "https://z17gtemh0z6.feishu.cn/wiki/RKnZw5vfHim08Bknhc1cc3NbnCc"
         }
       ],
-      "doc_count": 236,
+      "doc_count": 240,
       "url": "https://z17gtemh0z6.feishu.cn/wiki/CROwwfQFniBaZqkzIPCcWR50ntg"
     },
     {
