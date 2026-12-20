@@ -411,6 +411,8 @@ function selectNode(node) {
   const inlineDocs = childDocs.filter(d => d.content);
   // 无 content 的 docx → 保持文档列表
   const linkDocs = childDocs.filter(d => !d.content);
+  // 当前节点自己就是有 content 的 docx（如 合作伙伴/一起赚钱）
+  const selfHasContent = !!node.content;
 
   area.innerHTML = `
     <nav class="breadcrumb">${breadcrumb}</nav>
@@ -419,13 +421,19 @@ function selectNode(node) {
       <h1 class="node-title-lg">${escapeHtml(node.title)}</h1>
       <div class="node-meta">
         <span class="pill">${docCount} 份资源</span>
-        <span class="pill">${childCats.length} 个子分类</span>
+        ${!selfHasContent && childCats.length > 0 ? `<span class="pill">${childCats.length} 个子分类</span>` : ''}
         ${node.children && node.children.length > 0 ? `<span class="pill">${node.children.length} 个子节点</span>` : ''}
       </div>
       <a class="node-link" href="${node.url}" target="_blank" rel="noopener">在飞书知识库中查看 →</a>
     </div>
 
-    ${childCats.length > 0 ? `
+    ${selfHasContent ? `
+      <div class="inline-block" style="margin-bottom:0;padding:0;border:none;background:none">
+        <div class="md-content">${renderMarkdown(node.content)}</div>
+      </div>
+    ` : ''}
+
+    ${!selfHasContent && childCats.length > 0 ? `
       <div class="section-title">子分类 · ${childCats.length}</div>
       <ul class="doc-list">
         ${childCats.map(c => `
@@ -438,7 +446,7 @@ function selectNode(node) {
       </ul>
     ` : ''}
 
-    ${inlineDocs.length > 0 ? inlineDocs.map(d => `
+    ${!selfHasContent && inlineDocs.length > 0 ? inlineDocs.map(d => `
       <div class="inline-block">
         <div class="section-title">${escapeHtml(d.title)}</div>
         <div class="md-content">${renderMarkdown(d.content)}</div>
@@ -448,7 +456,7 @@ function selectNode(node) {
       </div>
     `).join('') : ''}
 
-    ${linkDocs.length > 0 ? `
+    ${!selfHasContent && linkDocs.length > 0 ? `
       <div class="section-title">资源文档 · ${linkDocs.length}</div>
       <ul class="doc-list">
         ${linkDocs.map(d => `
@@ -461,7 +469,7 @@ function selectNode(node) {
       </ul>
     ` : ''}
 
-    ${childDocs.length === 0 && childCats.length === 0 ? `
+    ${!selfHasContent && childDocs.length === 0 && childCats.length === 0 ? `
       <div class="empty-state">
         <div class="big">∅</div>
         这个分类下暂时没有资源<br>
