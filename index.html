@@ -197,6 +197,13 @@ button{font-family:inherit;cursor:pointer}
 .inline-meta{margin-top:14px;padding-top:12px;border-top:1px solid var(--border)}
 .inline-more{font-family:var(--mono);font-size:11px;color:var(--ink-faint);text-decoration:none;transition:color .15s}
 .inline-more:hover{color:var(--accent)}
+/* 表格 */
+.md-content .md-table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13px;background:var(--surface)}
+.md-content .md-table th{background:var(--bg);font-weight:600;text-align:left;padding:10px 14px;border:1px solid var(--border);font-family:var(--mono);font-size:12px}
+.md-content .md-table td{padding:9px 14px;border:1px solid var(--border);vertical-align:top}
+.md-content .md-table tbody tr:nth-child(even) td{background:rgba(53,49,42,.02)}
+.md-content .md-table tbody tr:hover td{background:rgba(178,78,51,.04)}
+.md-content .md-img-placeholder{display:inline-block;padding:2px 6px;background:var(--bg);border-radius:4px;font-size:11px;color:var(--ink-faint);font-family:var(--mono)}
 
 /* ========= 底部 ========= */
 .footer{
@@ -532,12 +539,21 @@ function escapeHtml(s) {
 /* ========= 简单 Markdown 渲染（用于内联显示） ========= */
 function renderMarkdown(md) {
   if (!md) return '';
-  // escape HTML 先
-  let s = escapeHtml(md);
-  // 行内：粗体 **text**
+
+  // Step 1: 先把 HTML table 块提取出来（保留到 placeholder），避免被 escapeHtml 干掉
+  const htmlTables = [];
+  let s = md.replace(/<table[\s\S]*?<\/table>/gi, match => {
+    htmlTables.push(renderHtmlTable(match));
+    return `\u0000TABLE_${htmlTables.length - 1}\u0000`;
+  });
+
+  // Step 2: escape 剩余文本
+  s = escapeHtml(s);
+
+  // Step 3: 行内格式（在已 escape 的文本上）
   s = s.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
-  // 行内：链接 [text](url)
   s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener" class="md-link">$1</a>');
+  // 飞书导出的 <b><img> 等也会残留？不，已经 escape 了，跳过
 
   const lines = s.split('\n');
   const out = [];
@@ -545,6 +561,9 @@ function renderMarkdown(md) {
   let inQuote = false;
   let listItems = [];
   let quoteLines = [];
+  let inPipeTable = false;
+  let pipeHeader = null;
+  let pipeRows = [];
 
   const flushList = () => {
     if (listItems.length) {
@@ -560,28 +579,73 @@ function renderMarkdown(md) {
     }
     inQuote = false;
   };
+  const flushPipeTable = () => {
+    if (pipeHeader) {
+      let html = '<table class="md-table"><thead><tr>';
+      pipeHeader.forEach(c => html += `<th>${c.trim()}</th>`);
+      html += '</tr></thead><tbody>';
+      pipeRows.forEach(row => {
+        html += '<tr>';
+        row.forEach(c => html += `<td>${c.trim()}</td>`);
+        html += '</tr>';
+      });
+      html += '</tbody></table>';
+      out.push(html);
+    }
+    pipeHeader = null; pipeRows = []; inPipeTable = false;
+  };
 
   for (let line of lines) {
     const trimmed = line.trim();
 
+    // HTML table placeholder
+    const ph = trimmed.match(/^\u0000TABLE_(\d+)\u0000$/);
+    if (ph) {
+      flushList(); flushQuote(); flushPipeTable();
+      out.push(htmlTables[parseInt(ph[1])]);
+      continue;
+    }
+
     // 分隔线
     if (/^---+$/.test(trimmed)) {
-      flushList(); flushQuote();
+      flushList(); flushQuote(); flushPipeTable();
       out.push('<hr class="md-hr">');
       continue;
     }
     // 标题
     const h = trimmed.match(/^(#{1,4})\s+(.+)/);
     if (h) {
-      flushList(); flushQuote();
+      flushList(); flushQuote(); flushPipeTable();
       const level = h[1].length;
       out.push(`<h${level} class="md-h${level}">${h[2]}</h${level}>`);
       continue;
     }
+
+    // Markdown pipe table 处理
+    if (/^\|.*\|$/.test(trimmed)) {
+      const cells = trimmed.replace(/^\|/, '').replace(/\|$/, '').split('|').map(c => c.trim());
+      // 跳过分隔行 |---|---|
+      if (/^[\s:\-|]+$/.test(trimmed)) {
+        if (pipeHeader) continue; // 已有 header，跳过分隔
+        continue; // 还没 header，忽略
+      }
+      if (!inPipeTable) {
+        flushList(); flushQuote();
+        inPipeTable = true;
+        pipeHeader = cells;
+      } else {
+        pipeRows.push(cells);
+      }
+      continue;
+    } else if (inPipeTable) {
+      flushPipeTable();
+      // 继续处理当前行
+    }
+
     // 无序列表
     const li = trimmed.match(/^[-*]\s+(.+)/);
     if (li) {
-      flushQuote();
+      flushQuote(); flushPipeTable();
       if (!inList) inList = true;
       listItems.push(`<li>${li[1]}</li>`);
       continue;
@@ -589,7 +653,7 @@ function renderMarkdown(md) {
     // 有序列表
     const oli = trimmed.match(/^\d+\.\s+(.+)/);
     if (oli) {
-      flushQuote();
+      flushQuote(); flushPipeTable();
       if (!inList) inList = true;
       listItems.push(`<li>${oli[1]}</li>`);
       continue;
@@ -597,22 +661,68 @@ function renderMarkdown(md) {
     // 引用
     const q = trimmed.match(/^>\s*(.+)/);
     if (q) {
-      flushList();
+      flushList(); flushPipeTable();
       if (!inQuote) inQuote = true;
       quoteLines.push(q[1]);
       continue;
     }
     // 空行 → flush
     if (trimmed === '') {
-      flushList(); flushQuote();
+      flushList(); flushQuote(); flushPipeTable();
       continue;
     }
     // 普通段落
-    flushList(); flushQuote();
+    flushList(); flushQuote(); flushPipeTable();
     out.push(`<p class="md-p">${trimmed}</p>`);
   }
-  flushList(); flushQuote();
+  flushList(); flushQuote(); flushPipeTable();
   return out.join('');
+}
+
+/* ========= 飞书导出 HTML table 解析 ========= */
+function renderHtmlTable(html) {
+  // 把飞书的 HTML table 转成干净的 HTML table
+  // 1. 提取 <thead><tr> 里的 <th>
+  // 2. 提取 <tbody> 里每行 <tr> 的 <td>
+  // 3. 飞书的 <img src="Omtcb8WN..."> 是资源 ID，不是真实 URL → 跳过图片或显示占位
+  const theadMatch = html.match(/<thead>([\s\S]*?)<\/thead>/i);
+  const tbodyMatch = html.match(/<tbody>([\s\S]*?)<\/tbody>/i);
+
+  let htmlOut = '<table class="md-table">';
+
+  if (theadMatch) {
+    const ths = [...theadMatch[1].matchAll(/<th[^>]*>([\s\S]*?)<\/th>/gi)];
+    htmlOut += '<thead><tr>';
+    ths.forEach(t => htmlOut += `<th>${cleanCell(t[1])}</th>`);
+    htmlOut += '</tr></thead>';
+  }
+  if (tbodyMatch) {
+    const trs = [...tbodyMatch[1].matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/gi)];
+    htmlOut += '<tbody>';
+    trs.forEach(tr => {
+      const tds = [...tr[1].matchAll(/<td[^>]*>([\s\S]*?)<\/td>/gi)];
+      htmlOut += '<tr>';
+      tds.forEach(td => htmlOut += `<td>${cleanCell(td[1])}</td>`);
+      htmlOut += '</tr>';
+    });
+    htmlOut += '</tbody>';
+  }
+  htmlOut += '</table>';
+  return htmlOut;
+}
+
+function cleanCell(raw) {
+  // 处理单元格内容
+  let text = raw.trim();
+  // 飞书的 <img> → 替换为 📷 占位（src 是飞书资源 ID 不是真实 URL）
+  text = text.replace(/<img[^>]*>/gi, '<span class="md-img-placeholder">📷</span>');
+  // <b> → <strong>
+  text = text.replace(/<b>([\s\S]*?)<\/b>/gi, '<strong>$1</strong>');
+  // <br> → 空格
+  text = text.replace(/<br\s*\/?>/gi, '<br>');
+  // 去除多余属性（vertical-align 等）
+  text = text.replace(/\svertical-align="[^"]*"/gi, '');
+  return text;
 }
 
 /* ========= 搜索 ========= */
