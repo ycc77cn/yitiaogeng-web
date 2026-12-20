@@ -172,6 +172,32 @@ button{font-family:inherit;cursor:pointer}
 }
 .empty-state .big{font-size:48px;margin-bottom:16px;opacity:.3}
 
+/* ========= 内联 Markdown 板块 ========= */
+.inline-block{
+  margin-bottom:32px;padding:20px 24px;border:1px solid var(--border);
+  border-radius:12px;background:var(--surface);
+}
+.inline-block .section-title{margin-top:0}
+.md-content{font-size:14.5px;line-height:1.8;color:var(--ink)}
+.md-content .md-h1{font-family:var(--serif);font-weight:700;font-size:22px;margin:0 0 12px}
+.md-content .md-h2{font-family:var(--serif);font-weight:700;font-size:18px;margin:0 0 10px;color:var(--accent)}
+.md-content .md-h3{font-family:var(--serif);font-weight:700;font-size:15px;margin:0 0 8px}
+.md-content .md-h4{font-weight:600;font-size:14px;margin:0 0 6px;color:var(--ink-soft)}
+.md-content .md-p{margin:0 0 10px}
+.md-content .md-list{padding-left:20px;margin:0 0 12px}
+.md-content .md-list li{margin-bottom:4px}
+.md-content .md-quote{
+  margin:0 0 12px;padding:10px 16px;border-left:3px solid var(--accent);
+  background:rgba(178,78,51,.06);color:var(--ink-soft);font-size:13px;
+}
+.md-content .md-hr{border:none;border-top:1px dashed var(--border);margin:16px 0}
+.md-content .md-link{color:var(--accent);text-decoration:none;border-bottom:1px dashed var(--accent);transition:color .15s}
+.md-content .md-link:hover{color:var(--accent-ink);border-color:var(--accent-ink)}
+.md-content strong{color:var(--accent-ink)}
+.inline-meta{margin-top:14px;padding-top:12px;border-top:1px solid var(--border)}
+.inline-more{font-family:var(--mono);font-size:11px;color:var(--ink-faint);text-decoration:none;transition:color .15s}
+.inline-more:hover{color:var(--accent)}
+
 /* ========= 底部 ========= */
 .footer{
   padding:18px 28px;border-top:1px solid var(--border);
@@ -381,6 +407,10 @@ function selectNode(node) {
   const docCount = countDocs(node);
   const childDocs = getDirectChildDocs(node);
   const childCats = getDirectChildCats(node);
+  // 有 content 的 docx 节点 → 直接内联渲染
+  const inlineDocs = childDocs.filter(d => d.content);
+  // 无 content 的 docx → 保持文档列表
+  const linkDocs = childDocs.filter(d => !d.content);
 
   area.innerHTML = `
     <nav class="breadcrumb">${breadcrumb}</nav>
@@ -408,10 +438,20 @@ function selectNode(node) {
       </ul>
     ` : ''}
 
-    ${childDocs.length > 0 ? `
-      <div class="section-title">资源文档 · ${childDocs.length}</div>
+    ${inlineDocs.length > 0 ? inlineDocs.map(d => `
+      <div class="inline-block">
+        <div class="section-title">${escapeHtml(d.title)}</div>
+        <div class="md-content">${renderMarkdown(d.content)}</div>
+        <div class="inline-meta">
+          <a href="${d.url}" target="_blank" rel="noopener" class="inline-more">在飞书中查看原文 →</a>
+        </div>
+      </div>
+    `).join('') : ''}
+
+    ${linkDocs.length > 0 ? `
+      <div class="section-title">资源文档 · ${linkDocs.length}</div>
       <ul class="doc-list">
-        ${childDocs.map(d => `
+        ${linkDocs.map(d => `
           <li>
             <span class="doc-icon"></span>
             <a href="${d.url}" target="_blank" rel="noopener">${escapeHtml(d.title)}</a>
@@ -479,6 +519,92 @@ function getDirectChildCats(node) {
 
 function escapeHtml(s) {
   return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+/* ========= 简单 Markdown 渲染（用于内联显示） ========= */
+function renderMarkdown(md) {
+  if (!md) return '';
+  // escape HTML 先
+  let s = escapeHtml(md);
+  // 行内：粗体 **text**
+  s = s.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+  // 行内：链接 [text](url)
+  s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener" class="md-link">$1</a>');
+
+  const lines = s.split('\n');
+  const out = [];
+  let inList = false;
+  let inQuote = false;
+  let listItems = [];
+  let quoteLines = [];
+
+  const flushList = () => {
+    if (listItems.length) {
+      out.push('<ul class="md-list">' + listItems.join('') + '</ul>');
+      listItems = [];
+    }
+    inList = false;
+  };
+  const flushQuote = () => {
+    if (quoteLines.length) {
+      out.push('<blockquote class="md-quote">' + quoteLines.join('<br>') + '</blockquote>');
+      quoteLines = [];
+    }
+    inQuote = false;
+  };
+
+  for (let line of lines) {
+    const trimmed = line.trim();
+
+    // 分隔线
+    if (/^---+$/.test(trimmed)) {
+      flushList(); flushQuote();
+      out.push('<hr class="md-hr">');
+      continue;
+    }
+    // 标题
+    const h = trimmed.match(/^(#{1,4})\s+(.+)/);
+    if (h) {
+      flushList(); flushQuote();
+      const level = h[1].length;
+      out.push(`<h${level} class="md-h${level}">${h[2]}</h${level}>`);
+      continue;
+    }
+    // 无序列表
+    const li = trimmed.match(/^[-*]\s+(.+)/);
+    if (li) {
+      flushQuote();
+      if (!inList) inList = true;
+      listItems.push(`<li>${li[1]}</li>`);
+      continue;
+    }
+    // 有序列表
+    const oli = trimmed.match(/^\d+\.\s+(.+)/);
+    if (oli) {
+      flushQuote();
+      if (!inList) inList = true;
+      listItems.push(`<li>${oli[1]}</li>`);
+      continue;
+    }
+    // 引用
+    const q = trimmed.match(/^>\s*(.+)/);
+    if (q) {
+      flushList();
+      if (!inQuote) inQuote = true;
+      quoteLines.push(q[1]);
+      continue;
+    }
+    // 空行 → flush
+    if (trimmed === '') {
+      flushList(); flushQuote();
+      continue;
+    }
+    // 普通段落
+    flushList(); flushQuote();
+    out.push(`<p class="md-p">${trimmed}</p>`);
+  }
+  flushList(); flushQuote();
+  return out.join('');
 }
 
 /* ========= 搜索 ========= */
