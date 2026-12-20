@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>逆向分析工具 · 壹条杠</title>
+<meta name="description" content="逆向分析工具">
+<meta name="theme-color" content="#F2EDE3">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://hyphen.ycc77.cn/n/J9jDwk8BUi4Oemk38k4c24iMnqb">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23F2EDE3'/%3E%3Crect x='12' y='18' width='40' height='6' fill='%23B24E33'/%3E%3Crect x='12' y='30' width='17' height='6' fill='%2335312A'/%3E%3Crect x='35' y='30' width='17' height='6' fill='%2335312A'/%3E%3Crect x='12' y='42' width='17' height='6' fill='%2335312A'/%3E%3Crect x='35' y='42' width='17' height='6' fill='%2335312A'/%3E%3C/svg%3E">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="逆向分析工具">
+<meta property="og:description" content="逆向分析工具">
+<meta property="og:url" content="https://hyphen.ycc77.cn/n/J9jDwk8BUi4Oemk38k4c24iMnqb">
+<meta property="og:site_name" content="壹条杠数字资产分享中心">
+<meta property="og:locale" content="zh_CN">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="逆向分析工具">
+<meta name="twitter:description" content="逆向分析工具">
+
+<!-- JSON-LD -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "逆向分析工具", "url": "https://hyphen.ycc77.cn/n/J9jDwk8BUi4Oemk38k4c24iMnqb", "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://hyphen.ycc77.cn/"}, {"@type": "ListItem", "position": 2, "name": "软件程序", "item": "https://hyphen.ycc77.cn/n/L7VHw5bjqit013kW06kcmJganWd"}, {"@type": "ListItem", "position": 3, "name": "网安工具", "item": "https://hyphen.ycc77.cn/n/Qob7w2IXGiOCMukKd7ycOw6nndg"}, {"@type": "ListItem", "position": 4, "name": "逆向分析工具", "item": "https://hyphen.ycc77.cn/n/J9jDwk8BUi4Oemk38k4c24iMnqb"}]}, "isPartOf": {"@type": "WebSite", "name": "壹条杠数字资产分享中心", "url": "https://hyphen.ycc77.cn"}}</script>
+
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --bg:#F2EDE3;--surface:#FFFFFF;--ink:#35312A;--ink-soft:#6B655B;--ink-faint:#A9A397;
+  --border:rgba(53,49,42,.1);--accent:#B24E33;--accent-soft:rgba(178,78,51,.08);
+  --accent-ink:#8A3A24;--mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
+  --serif:'Noto Serif SC','Source Han Serif SC',serif;--sans:'Space Grotesk',system-ui,sans-serif;
+}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.7;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:32px 24px 80px}
+.top{padding:16px 28px;border-bottom:1px solid var(--border);background:var(--surface);position:sticky;top:0;z-index:10}
+.top-inner{max-width:860px;margin:0 auto;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px}
+.brand-name{font-family:var(--serif);font-weight:700;font-size:18px;letter-spacing:.02em;color:var(--ink)}
+.brand a{color:inherit;text-decoration:none}
+.back{font-family:var(--mono);font-size:12px;color:var(--ink-faint);text-decoration:none}
+.back:hover{color:var(--accent)}
+.breadcrumb{font-family:var(--mono);font-size:12px;color:var(--ink-faint);margin-bottom:20px;flex-wrap:wrap;display:flex;gap:4px}
+.breadcrumb a{color:var(--ink-faint);text-decoration:none}
+.breadcrumb a:hover{color:var(--accent)}
+.breadcrumb .sep{color:var(--ink-faint);opacity:.5}
+.h1{font-family:var(--serif);font-weight:700;font-size:32px;margin:0 0 8px;line-height:1.3}
+.meta{font-family:var(--mono);font-size:12px;color:var(--ink-faint);margin-bottom:24px;display:flex;gap:12px;flex-wrap:wrap}
+.meta a{color:var(--ink-faint);text-decoration:none}
+.meta a:hover{color:var(--accent)}
+.pill{display:inline-block;padding:2px 10px;background:var(--accent-soft);color:var(--accent);border-radius:4px;font-size:11px;font-family:var(--mono)}
+
+/* Markdown */
+.md-content{font-size:15px;line-height:1.8;color:var(--ink)}
+.md-content .md-h1{font-family:var(--serif);font-weight:700;font-size:26px;margin:24px 0 12px}
+.md-content .md-h2{font-family:var(--serif);font-weight:700;font-size:20px;margin:20px 0 10px;color:var(--accent)}
+.md-content .md-h3{font-family:var(--serif);font-weight:700;font-size:16px;margin:16px 0 8px}
+.md-content .md-p{margin:0 0 12px}
+.md-content .md-list{padding-left:24px;margin:0 0 14px}
+.md-content .md-list li{margin-bottom:4px}
+.md-content .md-quote{margin:12px 0;padding:12px 18px;border-left:3px solid var(--accent);background:rgba(178,78,51,.06);color:var(--ink-soft);font-size:14px}
+.md-content .md-hr{border:none;border-top:1px dashed var(--border);margin:20px 0}
+.md-content .md-link{color:var(--accent);text-decoration:none;border-bottom:1px dashed var(--accent)}
+.md-content .md-link:hover{color:var(--accent-ink);border-color:var(--accent-ink)}
+.md-content strong{color:var(--accent-ink)}
+.md-content .md-table{width:100%;border-collapse:collapse;margin:14px 0;font-size:13px;background:var(--surface);display:block;overflow-x:auto}
+.md-content .md-table th{background:var(--bg);font-weight:600;text-align:left;padding:10px 14px;border:1px solid var(--border);font-family:var(--mono);font-size:12px}
+.md-content .md-table td{padding:9px 14px;border:1px solid var(--border);vertical-align:top}
+.md-content .md-table tbody tr:nth-child(even) td{background:rgba(53,49,42,.02)}
+.md-content .md-table tbody tr:hover td{background:rgba(178,78,51,.04)}
+.md-content .md-img-placeholder{display:inline-block;padding:2px 6px;background:var(--bg);border-radius:4px;font-size:11px;color:var(--ink-faint);font-family:var(--mono)}
+
+/* 子分类列表 */
+.cat-list{margin:0 0 24px}
+.cat-list li{list-style:none;padding:12px 16px;border:1px solid var(--border);border-radius:8px;margin-bottom:8px;background:var(--surface)}
+.cat-list li a{color:var(--ink);text-decoration:none;display:flex;align-items:center;justify-content:space-between}
+.cat-list li a:hover{color:var(--accent)}
+.cat-list .count{font-family:var(--mono);font-size:11px;color:var(--ink-faint)}
+
+/* 叶子 docx 列表 */
+.doc-list{margin:0 0 24px}
+.doc-list li{list-style:none;padding:10px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px}
+.doc-list li a{color:var(--ink);text-decoration:none;flex:1}
+.doc-list li a:hover{color:var(--accent)}
+.doc-list .ext{font-family:var(--mono);font-size:10px;color:var(--ink-faint);text-transform:uppercase;background:var(--bg);padding:2px 6px;border-radius:3px}
+
+.section{margin:24px 0}
+.section-title{font-family:var(--mono);font-size:11px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.1em;margin-bottom:12px}
+
+.footer{margin-top:48px;padding-top:24px;border-top:1px solid var(--border);font-family:var(--mono);font-size:11px;color:var(--ink-faint);text-align:center}
+.footer a{color:var(--ink-faint);text-decoration:none}
+.footer a:hover{color:var(--accent)}
+
+@media (max-width:600px){
+  .wrap{padding:20px 16px 60px}
+  .h1{font-size:24px}
+}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="top-inner">
+    <div class="brand"><a href="https://hyphen.ycc77.cn/" class="brand-name">壹条杠</a></div>
+    <a href="https://hyphen.ycc77.cn/" class="back">← 返回首页</a>
+  </div>
+</div>
+
+<div class="wrap">
+  <nav class="breadcrumb"><a href="https://hyphen.ycc77.cn/">首页</a> <span class="sep">›</span> <a href="https://hyphen.ycc77.cn/n/L7VHw5bjqit013kW06kcmJganWd">软件程序</a> <span class="sep">›</span> <a href="https://hyphen.ycc77.cn/n/Qob7w2IXGiOCMukKd7ycOw6nndg">网安工具</a> <span class="sep">›</span> <span>逆向分析工具</span></nav>
+
+  <h1 class="h1">逆向分析工具</h1>
+
+  <div class="meta">
+    <span class="pill">38 份资源</span>
+    <span>软件程序</span>
+    <a href="https://z17gtemh0z6.feishu.cn/wiki/J9jDwk8BUi4Oemk38k4c24iMnqb" target="_blank" rel="noopener">在飞书知识库中查看 →</a>
+  </div>
+
+  <div class="section"><div class="section-title">资源列表</div>
+<ul class="doc-list">
+<li><span class="ext">doc</span><a href="https://hyphen.ycc77.cn/n/WQ2PweOneiqTIfkYmJNc3Ohnn0d">GitHub - ChangeYourWay/Fenrir-CodeAuditTool: Fenrir 是一个基于 MCP 协议与 AST 技术的代码审计工具，旨在解决安全研究与自动化代码审计领域中，面对大规模、结构复杂甚至反编译代码时，传</a></li>
+<li><span class="ext">doc</span><a href="https://hyphen.ycc77.cn/n/Daw7wDt12iKGTykc3bgc4c5NnGh">GitHub - guchangan1/CodeVulnScan: CodeVulnScan 是一款基于正则表达式的代码安全审计工具，专为红队成员快速定位sink设计。它能够快速扫描目标代码库，定位潜在的漏洞 Sink 点，提升代码审计效率</a></li>
+<li><span class="ext">doc</span><a href="https://hyphen.ycc77.cn/n/X1m3wkdxoiYSpkkEWItc4hYknDd">GitHub - winezer0/PrivacyCheckGo: 代码审计-快速检测源码敏感信息工具</a></li>
+<li><span class="ext">doc</span><a href="https://hyphen.ycc77.cn/n/FaFjwB7gBiRGM2kY2jCcM3sMntf">IDA Pro 8.3 汉化破解版</a></li>
+<li><span class="ext">doc</span><a href="https://hyphen.ycc77.cn/n/CKJPwvAHpiZulYk085Jc7PPQnRc">010 Editor-破解版-汉化版</a></li>
+<li><span class="ext">doc</span><a href="https://hyphen.ycc77.cn/n/C39aw8YiyiNM4SkvA5dchRbbnTd">ImHex-逆向神器-非常离谱且牛逼的逆向工具</a></li>
+<li><span class="ext">doc</span><a href="https://hyphen.ycc77.cn/n/VKU6wa17DiJjY0krkzhcQL9pnHd">安卓自动脱壳工具</a></li>
+<li><span class="ext">doc</span><a href="https://hyphen.ycc77.cn/n/NVyRwKWk1i7WUQkrbfccglcSnae">Android killer 安卓逆向工具</a></li>
+<li><span class="ext">doc</span><a href="https://hyphen.ycc77.cn/n/PBiuw3g76iWw0XkEHmMcb68lngX">次元剑_逆向神器_(此工具,up不会用,报毒)</a></li>
+<li><span class="ext">doc</span><a href="https://hyphen.ycc77.cn/n/RKo0wCKl0iORvEkTH2wcAtNUnLh">GitHub - junxiaqiao/unveilr-v2.0.0: 小程序反编译工具</a></li>
+<li><span class="ext">doc</span><a href="https://hyphen.ycc77.cn/n/Dg7yw55dmiGgZGkCcTDc2IFBnRe">GitHub - wux1an/wxapkg: 微信小程序反编译工具，.wxapkg 文件扫描 + 解密 + 解包工具</a></li>
+<li><span class="ext">doc</span><a href="https://hyphen.ycc77.cn/n/AkZuwGIjFid8zekWdgPcebJbnWo">GitHub - 4ra1n/shell-analyzer: 通过 JAVA AGENT 查杀内存马，提供简易方便的 GUI 界面，一键反编译目标环境内存马进行分析，支持远程查杀和本地查杀（注意：仅供本地复现分析学习，请勿用于正式和生产环境</a></li>
+<li><span class="ext">doc</span><a href="https://hyphen.ycc77.cn/n/Xzo7w7l67iwb2tk5ohPcvhaqnlb">inspector:</a></li>
+<li><span class="ext">doc</span><a href="https://hyphen.ycc77.cn/n/FseSwXnEXi2zPykBLlVcCVnznvg">最全的网安面试题(附答案) | 杨CC 技术录</a></li>
+<li><span class="ext">doc</span><a href="https://hyphen.ycc77.cn/n/I9gPweeGYi2rsIkjm89ceDBwnZf">部署IDA_PRO_9.2_破解版教程 | 杨CC 技术录</a></li>
+<li><span class="ext">doc</span><a href="https://hyphen.ycc77.cn/n/DfM2wO367i4Oo6kEJGYcZRSYnIg">Lingjing—反编译报告 | 杨CC 技术录</a></li>
+<li><span class="ext">doc</span><a href="https://hyphen.ycc77.cn/n/Zu4mwOUE6iwe9NkfRz2cXbLan3g">逆向工程核心原理</a></li>
+<li><span class="ext">doc</span><a href="https://hyphen.ycc77.cn/n/MWalw2Xi8ijCLIk9B2RcrPv1nib">透视 java - 反编译 \ 修补和逆向工程技术</a></li>
+<li><span class="ext">doc</span><a href="https://hyphen.ycc77.cn/n/FfuDwdfh5ieddikgXWRcA8JWnAf">逆向工程实战</a></li>
+<li><span class="ext">doc</span><a href="https://hyphen.ycc77.cn/n/CyOAwBUEvi8PLUkNJpzcWS3tnGf">逆向工程技术</a></li>
+<li><span class="ext">doc</span><a href="https://hyphen.ycc77.cn/n/MgztwsGgiiEX9Tk6zQ3cU3m0nRh">逆向工程解密</a></li>
+<li><span class="ext">doc</span><a href="https://hyphen.ycc77.cn/n/DH2Kwok1PiOxHEk2PbYcYYyyng5">逆向工程技术综合实践</a></li>
+<li><span class="ext">doc</span><a href="https://hyphen.ycc77.cn/n/GLGqwIdKwibskYkoImjc4usYnpd">逆向分析实战</a></li>
+<li><span class="ext">doc</span><a href="https://hyphen.ycc77.cn/n/OIKlwI7Vti3JiLk82LJchx99nvr">反编译技术与软件逆向分析</a></li>
+<li><span class="ext">doc</span><a href="https://hyphen.ycc77.cn/n/W71Cws4cZiZ0BkkQSGEclypSnce">MacOS 软件安全与逆向分析</a></li>
+<li><span class="ext">doc</span><a href="https://hyphen.ycc77.cn/n/LfQbwbf4TiztCBkT37HcsCXanFH">android 软件安全与逆向分析</a></li>
+<li><span class="ext">doc</span><a href="https://hyphen.ycc77.cn/n/RknVw9idRiZEMMknp1acPzFGnzf">有趣的二进制：软件安全与逆向分析</a></li>
+<li><span class="ext">doc</span><a href="https://hyphen.ycc77.cn/n/Jl1UwFB9riFRewk0q5yc3umSnAZ">软件逆向分析实用技术</a></li>
+<li><span class="ext">doc</span><a href="https://hyphen.ycc77.cn/n/Ej3NwJMDMintlrkDmzYcGuwlnNd">CTF 逆向选手的自我修养</a></li>
+<li><span class="ext">doc</span><a href="https://hyphen.ycc77.cn/n/E7D2wz2KtiV5okkNysVcpl7JnYo">滴水中级课件</a></li>
+<li><span class="ext">doc</span><a href="https://hyphen.ycc77.cn/n/KF8Hwo5KviQCgwkLvnGcBkJdnVc">北山src全套</a></li>
+<li><span class="ext">doc</span><a href="https://hyphen.ycc77.cn/n/F6ahwXc0oicEAVkRTxLc5OUqn1P">猿人学爬虫逆向高阶课</a></li>
+<li><span class="ext">doc</span><a href="https://hyphen.ycc77.cn/n/WwBvwCSpiiXDiZknurWc5F52nuh">安卓逆向</a></li>
+<li><span class="ext">doc</span><a href="https://hyphen.ycc77.cn/n/GXaoww1Nyi9efGknbjAcsomZnrf">redhat系列-linux学习</a></li>
+<li><span class="ext">doc</span><a href="https://hyphen.ycc77.cn/n/TTguwXZagiRKKDkhzTWcZCHqnwG">FTK-imager 此版本支持Winxp到win11-带汉化版本（不建议汉化）</a></li>
+<li><span class="ext">doc</span><a href="https://hyphen.ycc77.cn/n/WU3Fwdd6yirHcFkQhgHcctnHnqH">Windows+Linux获取内存数据教程和分析-最简单的版本（包含代码300字符）</a></li>
+<li><span class="ext">doc</span><a href="https://hyphen.ycc77.cn/n/FCzdw3H5MiFtM4kibbVcognhngh">大学登录逆向学习</a></li>
+</ul></div>
+
+  <div class="footer">
+    <div>壹条杠数字资产分享中心 · https://hyphen.ycc77.cn</div>
+    <div style="margin-top:6px">资源来自互联网 · 如有广告请勿相信</div>
+  </div>
+</div>
+
+</body>
+</html>

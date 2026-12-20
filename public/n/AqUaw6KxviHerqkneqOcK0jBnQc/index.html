@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>漏洞利用工具 · 壹条杠</title>
+<meta name="description" content="漏洞利用工具">
+<meta name="theme-color" content="#F2EDE3">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://hyphen.ycc77.cn/n/AqUaw6KxviHerqkneqOcK0jBnQc">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23F2EDE3'/%3E%3Crect x='12' y='18' width='40' height='6' fill='%23B24E33'/%3E%3Crect x='12' y='30' width='17' height='6' fill='%2335312A'/%3E%3Crect x='35' y='30' width='17' height='6' fill='%2335312A'/%3E%3Crect x='12' y='42' width='17' height='6' fill='%2335312A'/%3E%3Crect x='35' y='42' width='17' height='6' fill='%2335312A'/%3E%3C/svg%3E">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="漏洞利用工具">
+<meta property="og:description" content="漏洞利用工具">
+<meta property="og:url" content="https://hyphen.ycc77.cn/n/AqUaw6KxviHerqkneqOcK0jBnQc">
+<meta property="og:site_name" content="壹条杠数字资产分享中心">
+<meta property="og:locale" content="zh_CN">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="漏洞利用工具">
+<meta name="twitter:description" content="漏洞利用工具">
+
+<!-- JSON-LD -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "漏洞利用工具", "url": "https://hyphen.ycc77.cn/n/AqUaw6KxviHerqkneqOcK0jBnQc", "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://hyphen.ycc77.cn/"}, {"@type": "ListItem", "position": 2, "name": "软件程序", "item": "https://hyphen.ycc77.cn/n/L7VHw5bjqit013kW06kcmJganWd"}, {"@type": "ListItem", "position": 3, "name": "网安工具", "item": "https://hyphen.ycc77.cn/n/Qob7w2IXGiOCMukKd7ycOw6nndg"}, {"@type": "ListItem", "position": 4, "name": "漏洞利用工具", "item": "https://hyphen.ycc77.cn/n/AqUaw6KxviHerqkneqOcK0jBnQc"}]}, "isPartOf": {"@type": "WebSite", "name": "壹条杠数字资产分享中心", "url": "https://hyphen.ycc77.cn"}}</script>
+
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --bg:#F2EDE3;--surface:#FFFFFF;--ink:#35312A;--ink-soft:#6B655B;--ink-faint:#A9A397;
+  --border:rgba(53,49,42,.1);--accent:#B24E33;--accent-soft:rgba(178,78,51,.08);
+  --accent-ink:#8A3A24;--mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
+  --serif:'Noto Serif SC','Source Han Serif SC',serif;--sans:'Space Grotesk',system-ui,sans-serif;
+}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.7;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:32px 24px 80px}
+.top{padding:16px 28px;border-bottom:1px solid var(--border);background:var(--surface);position:sticky;top:0;z-index:10}
+.top-inner{max-width:860px;margin:0 auto;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px}
+.brand-name{font-family:var(--serif);font-weight:700;font-size:18px;letter-spacing:.02em;color:var(--ink)}
+.brand a{color:inherit;text-decoration:none}
+.back{font-family:var(--mono);font-size:12px;color:var(--ink-faint);text-decoration:none}
+.back:hover{color:var(--accent)}
+.breadcrumb{font-family:var(--mono);font-size:12px;color:var(--ink-faint);margin-bottom:20px;flex-wrap:wrap;display:flex;gap:4px}
+.breadcrumb a{color:var(--ink-faint);text-decoration:none}
+.breadcrumb a:hover{color:var(--accent)}
+.breadcrumb .sep{color:var(--ink-faint);opacity:.5}
+.h1{font-family:var(--serif);font-weight:700;font-size:32px;margin:0 0 8px;line-height:1.3}
+.meta{font-family:var(--mono);font-size:12px;color:var(--ink-faint);margin-bottom:24px;display:flex;gap:12px;flex-wrap:wrap}
+.meta a{color:var(--ink-faint);text-decoration:none}
+.meta a:hover{color:var(--accent)}
+.pill{display:inline-block;padding:2px 10px;background:var(--accent-soft);color:var(--accent);border-radius:4px;font-size:11px;font-family:var(--mono)}
+
+/* Markdown */
+.md-content{font-size:15px;line-height:1.8;color:var(--ink)}
+.md-content .md-h1{font-family:var(--serif);font-weight:700;font-size:26px;margin:24px 0 12px}
+.md-content .md-h2{font-family:var(--serif);font-weight:700;font-size:20px;margin:20px 0 10px;color:var(--accent)}
+.md-content .md-h3{font-family:var(--serif);font-weight:700;font-size:16px;margin:16px 0 8px}
+.md-content .md-p{margin:0 0 12px}
+.md-content .md-list{padding-left:24px;margin:0 0 14px}
+.md-content .md-list li{margin-bottom:4px}
+.md-content .md-quote{margin:12px 0;padding:12px 18px;border-left:3px solid var(--accent);background:rgba(178,78,51,.06);color:var(--ink-soft);font-size:14px}
+.md-content .md-hr{border:none;border-top:1px dashed var(--border);margin:20px 0}
+.md-content .md-link{color:var(--accent);text-decoration:none;border-bottom:1px dashed var(--accent)}
+.md-content .md-link:hover{color:var(--accent-ink);border-color:var(--accent-ink)}
+.md-content strong{color:var(--accent-ink)}
+.md-content .md-table{width:100%;border-collapse:collapse;margin:14px 0;font-size:13px;background:var(--surface);display:block;overflow-x:auto}
+.md-content .md-table th{background:var(--bg);font-weight:600;text-align:left;padding:10px 14px;border:1px solid var(--border);font-family:var(--mono);font-size:12px}
+.md-content .md-table td{padding:9px 14px;border:1px solid var(--border);vertical-align:top}
+.md-content .md-table tbody tr:nth-child(even) td{background:rgba(53,49,42,.02)}
+.md-content .md-table tbody tr:hover td{background:rgba(178,78,51,.04)}
+.md-content .md-img-placeholder{display:inline-block;padding:2px 6px;background:var(--bg);border-radius:4px;font-size:11px;color:var(--ink-faint);font-family:var(--mono)}
+
+/* 子分类列表 */
+.cat-list{margin:0 0 24px}
+.cat-list li{list-style:none;padding:12px 16px;border:1px solid var(--border);border-radius:8px;margin-bottom:8px;background:var(--surface)}
+.cat-list li a{color:var(--ink);text-decoration:none;display:flex;align-items:center;justify-content:space-between}
+.cat-list li a:hover{color:var(--accent)}
+.cat-list .count{font-family:var(--mono);font-size:11px;color:var(--ink-faint)}
+
+/* 叶子 docx 列表 */
+.doc-list{margin:0 0 24px}
+.doc-list li{list-style:none;padding:10px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px}
+.doc-list li a{color:var(--ink);text-decoration:none;flex:1}
+.doc-list li a:hover{color:var(--accent)}
+.doc-list .ext{font-family:var(--mono);font-size:10px;color:var(--ink-faint);text-transform:uppercase;background:var(--bg);padding:2px 6px;border-radius:3px}
+
+.section{margin:24px 0}
+.section-title{font-family:var(--mono);font-size:11px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.1em;margin-bottom:12px}
+
+.footer{margin-top:48px;padding-top:24px;border-top:1px solid var(--border);font-family:var(--mono);font-size:11px;color:var(--ink-faint);text-align:center}
+.footer a{color:var(--ink-faint);text-decoration:none}
+.footer a:hover{color:var(--accent)}
+
+@media (max-width:600px){
+  .wrap{padding:20px 16px 60px}
+  .h1{font-size:24px}
+}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="top-inner">
+    <div class="brand"><a href="https://hyphen.ycc77.cn/" class="brand-name">壹条杠</a></div>
+    <a href="https://hyphen.ycc77.cn/" class="back">← 返回首页</a>
+  </div>
+</div>
+
+<div class="wrap">
+  <nav class="breadcrumb"><a href="https://hyphen.ycc77.cn/">首页</a> <span class="sep">›</span> <a href="https://hyphen.ycc77.cn/n/L7VHw5bjqit013kW06kcmJganWd">软件程序</a> <span class="sep">›</span> <a href="https://hyphen.ycc77.cn/n/Qob7w2IXGiOCMukKd7ycOw6nndg">网安工具</a> <span class="sep">›</span> <span>漏洞利用工具</span></nav>
+
+  <h1 class="h1">漏洞利用工具</h1>
+
+  <div class="meta">
+    <span class="pill">66 份资源</span>
+    <span>软件程序</span>
+    <a href="https://z17gtemh0z6.feishu.cn/wiki/AqUaw6KxviHerqkneqOcK0jBnQc" target="_blank" rel="noopener">在飞书知识库中查看 →</a>
+  </div>
+
+  <div class="section"><div class="section-title">资源列表</div>
+<ul class="doc-list">
+<li><span class="ext">doc</span><a href="https://hyphen.ycc77.cn/n/FkAewNzGUieVeNkW0JncIE7vnph">GitHub - EASY233/Finger: 一款红队在大量的资产中存活探测与重点攻击系统指纹探测工具</a></li>
+<li><span class="ext">doc</span><a href="https://hyphen.ycc77.cn/n/EDIGwRVgliF2oTkUfF5cInuQnGh">1.5W+POC扫描工具</a></li>
+<li><span class="ext">doc</span><a href="https://hyphen.ycc77.cn/n/JrWgwFv62ikcX4kNhN9cldOmnfJ">GitHub - qianxiao996/FrameScan-GUI: FrameScan-GUI 一款python3和Pyqt编写的具有图形化界面的cms漏洞检测框架。</a></li>
+<li><span class="ext">doc</span><a href="https://hyphen.ycc77.cn/n/RCahwwlhli9dBKkxyIMc5LaOnXb">JSAPIscan 扫描工具_安装以及使用 | 杨CC 技术录</a></li>
+<li><span class="ext">doc</span><a href="https://hyphen.ycc77.cn/n/TwzbwzdVniSZUskRUDIcCf22nye">GitHub - JiuZero/z0scan:  兼具本地式与分布式优势、针对大类通用型Web漏洞、插件外部动态化导入的轻量级主被动扫描器</a></li>
+<li><span class="ext">doc</span><a href="https://hyphen.ycc77.cn/n/HGW8wlL5kiL0gfkOSNacuG0qnNf">ESP-一个可视化且很牛逼的端口类扫描工具</a></li>
+<li><span class="ext">doc</span><a href="https://hyphen.ycc77.cn/n/NHKHwTkQ5i0NJDkGH49cLwtLnYg">SpiderFoot</a></li>
+<li><span class="ext">doc</span><a href="https://hyphen.ycc77.cn/n/HtHswPdTQi9ENrkRw9AcEeGEnXf">trufflehog</a></li>
+<li><span class="ext">doc</span><a href="https://hyphen.ycc77.cn/n/WmLMwc1friLfz9kHaoScDX7InQc">傀儡注入点批量扫描工具v6.0_支持多种XSS和多种数据库注入_并且携带部分绕过功能_带源码_无后门版本</a></li>
+<li><span class="ext">doc</span><a href="https://hyphen.ycc77.cn/n/NiqAwBMRciyRB7kWLR0cRYivnGf">GitHub - s0md3v/XSStrike: 一个强大的xss工具-高级xss套件</a></li>
+<li><span class="ext">doc</span><a href="https://hyphen.ycc77.cn/n/WDLywtvTli4layk5V15cr2YEnDh">GitHub - r0oth3x49/ghauri: 跨平台sql注入工具-弱于sqlmap</a></li>
+<li><span class="ext">doc</span><a href="https://hyphen.ycc77.cn/n/K6Utwf9HqiIpenkJgGucsjs9nJe">阿D注入包(可视化)</a></li>
+<li><span class="ext">doc</span><a href="https://hyphen.ycc77.cn/n/CvOXw6Rb7iFZ1wkcuFPcrid9nOg">SqlMap-汉化版</a></li>
+<li><span class="ext">doc</span><a href="https://hyphen.ycc77.cn/n/UpSdwav3rieUmRkH2M0cumN7nrf">sqlmap X Plus</a></li>
+<li><span class="ext">doc</span><a href="https://hyphen.ycc77.cn/n/YYk0wIal2itgPMkwwIgciYtWneh">Nuclei_现代化的高性能漏洞扫描器，它利用基于 YAML 的模板_25年非常热门～</a></li>
+<li><span class="ext">doc</span><a href="https://hyphen.ycc77.cn/n/Noigw3kQ6igx5PkttY0cbwTtn8c">GitHub - SiriusScan/Sirius 一款开源的综合漏洞扫描器</a></li>
+<li><span class="ext">doc</span><a href="https://hyphen.ycc77.cn/n/JPqwwitf3iHJkAkLbQzchDa6nkf">GitHub - menglike/bug_search: 一款免费开源轻量的漏洞情报系统</a></li>
+<li><span class="ext">doc</span><a href="https://hyphen.ycc77.cn/n/KjABwFlQNin6h2kkmWKc1KIPnId">GitHub - Bywalks/DarkAngel: DarkAngel 是一款全自动白帽漏洞扫描器，从hackerone、bugcrowd资产监听到漏洞报告生成、漏洞URL截屏、消息通知。</a></li>
+<li><span class="ext">doc</span><a href="https://hyphen.ycc77.cn/n/D1POwCfdqitC7okirQmcHJWKnVe">GitHub - swisskyrepo/SSRFmap: SSRF-扫描与利用工具</a></li>
+<li><span class="ext">doc</span><a href="https://hyphen.ycc77.cn/n/ZJunw50WaiduUQkNA3Hc88wenhf">GitHub - whgojp/JavaSecLab: JavaSecLab is a comprehensive Java vulnerability platform｜​ JavaSecLab是一款综合型Java漏洞平台，提供相关漏洞缺</a></li>
+<li><span class="ext">doc</span><a href="https://hyphen.ycc77.cn/n/Y22LwWrxCixZPUknoCycF24gnEf">Sirius</a></li>
+<li><span class="ext">doc</span><a href="https://hyphen.ycc77.cn/n/B9LbwOsiviO3amkD5zwcqnqBnmh">ActiveMQ</a></li>
+<li><span class="ext">doc</span><a href="https://hyphen.ycc77.cn/n/ETLewZRvfitlASkIJ48cgZganEb">OSS_scanner</a></li>
+<li><span class="ext">doc</span><a href="https://hyphen.ycc77.cn/n/FQH1w2XqHi9kGtkOCBpciS8dndg">Hyacinth</a></li>
+<li><span class="ext">doc</span><a href="https://hyphen.ycc77.cn/n/ABkKwPRu8iDOIuk4EupczFuBnOf">Burp Suite-25.9破解版</a></li>
+<li><span class="ext">doc</span><a href="https://hyphen.ycc77.cn/n/OreUwhbztiZGcfkoaeJcMXvingd">EasyTshark_一个比Wireshark更方便更快捷抓包工具</a></li>
+<li><span class="ext">doc</span><a href="https://hyphen.ycc77.cn/n/EIHQw0EBcisnDek9c63cenaEnMc">hetty</a></li>
+<li><span class="ext">doc</span><a href="https://hyphen.ycc77.cn/n/SKU2wFxWEiOiCKkT1yFcimsqnAg">Burp Suite-2025.12破解版</a></li>
+<li><span class="ext">doc</span><a href="https://hyphen.ycc77.cn/n/CgYmwZFzKihuU1kScCocZlEUnGh">GitHub - yqcs/prismx: :: Prism X · Automated Enterprise Network Security Risk Detection and Vulnerability Scanning Tool</a></li>
+<li><span class="ext">doc</span><a href="https://hyphen.ycc77.cn/n/Uy6dw0DLxiGAxbkgGUtcJsGDn2d">GitHub - hengyoush/kyanos: Kyanos is a networking analysis tool using eBPF. It can visualize the time packets spend in t</a></li>
+<li><span class="ext">doc</span><a href="https://hyphen.ycc77.cn/n/LEMEwQoekiXfYJkcwWYc5YwvnJf">2025 年 - Nuclei POC 20W+</a></li>
+<li><span class="ext">doc</span><a href="https://hyphen.ycc77.cn/n/CQowwU3Noi3SYDktkzwcOHbEn1b">GitHub - perlh/Wavely: Wavely - 轻量便捷的Nuclei POC漏洞管理与验证可视化工具</a></li>
+<li><span class="ext">doc</span><a href="https://hyphen.ycc77.cn/n/HlCswi9NAiQa9ykC4EucINggnvh">GitHub - kN6jq/gatherNuclei: 一款集成了Nuclei模板管理、多空间引擎搜索的网络安全工具集。为安全研究人员提供高效的工作体验。</a></li>
+<li><span class="ext">doc</span><a href="https://hyphen.ycc77.cn/n/NcxUwoigtimrpjk3S8kcrFS9ntd">Upload_Super_Fuzz_Gui_一个通过fuzz绕过WAF的上传工具</a></li>
+<li><span class="ext">doc</span><a href="https://hyphen.ycc77.cn/n/G9fVwFx9aiMCinkCilbcBzRNnVh">绕过 web 防火墙.asp.txt</a></li>
+<li><span class="ext">doc</span><a href="https://hyphen.ycc77.cn/n/JY2Ewj9HhiYQHvkW1vMcLvCTnPd">CF-Hero - 一款可以绕过 CDN 寻找到真实 IP 的工具 - 需要空间测绘的 API</a></li>
+<li><span class="ext">doc</span><a href="https://hyphen.ycc77.cn/n/Vmm6w8W81iDfNzkbV0NcW6S9n2b">RaindropEcho_一个解密非常牛逼的 Burp 插件</a></li>
+<li><span class="ext">doc</span><a href="https://hyphen.ycc77.cn/n/VHwOw7JOeiPTIuk6b98c1EMznie">API_checker_专门为 BurpSuite 设计的 API 测试插件，可以自动解析 OpenAPI/Swagger 文档并测试其中的 API 接口</a></li>
+<li><span class="ext">doc</span><a href="https://hyphen.ycc77.cn/n/AqkWwJnybiXipFk8Q4ucmfD2ntb">CaA_是一款自动收集 HTTP 流量中的参数、路径、文件名、参数值等信息，并进行频率统计和 Fuzzing 测试的插件</a></li>
+<li><span class="ext">doc</span><a href="https://hyphen.ycc77.cn/n/KaEHwkKPbiqOAqkvIfpcDjtOnxh">HaE (Highlighter and Extractor) 是一款通过自定义正则表达式，对流经 Burp 的 HTTP 流量进行高亮标记和信息提取的插件</a></li>
+<li><span class="ext">doc</span><a href="https://hyphen.ycc77.cn/n/Qkwcw7AdHifk6SkYz6Scm0v0nUc">repeaterManger_一款增强重放的牛逼插件</a></li>
+<li><span class="ext">doc</span><a href="https://hyphen.ycc77.cn/n/D7D1wpo6MiSCAtkLc2zc8PzGn8l">Brup_TLA_一个流量监测的 burp 插件_且支持 XSS\ 目录扫描 \ 绕 WAF 等强大功能</a></li>
+<li><span class="ext">doc</span><a href="https://hyphen.ycc77.cn/n/D2v3wnlWXiDCxbkW7SZcMl2Znme">BurpAPIFinder_一个 Burp 插件_最全面完善的 API 挖掘工具</a></li>
+<li><span class="ext">doc</span><a href="https://hyphen.ycc77.cn/n/HuaIw8HwsisBw4kdLQAcCyIFnkd">sweetPotato</a></li>
+<li><span class="ext">doc</span><a href="https://hyphen.ycc77.cn/n/TPzrwZ0quiH7Elk5yhRck0CDnBc">OssScan</a></li>
+<li><span class="ext">doc</span><a href="https://hyphen.ycc77.cn/n/Nalfwa6kfi20ARk7S6FcHosDneb">GitHub - libaibaia/BucketTool: 浏览器存储桶配置漏洞检测插件</a></li>
+<li><span class="ext">doc</span><a href="https://hyphen.ycc77.cn/n/Vc4CwnQ3Kim1bdkvCMwcqgIBnCi">GitHub - n0name-X/LoveJS: 漏洞挖掘神器 | 浏览器插件 | 发现页面和JS中的隐藏接口和敏感信息、URL批量打开 &amp; Vulnerability Mining Tool | Browser Plugin |</a></li>
+<li><span class="ext">doc</span><a href="https://hyphen.ycc77.cn/n/JqWsw4jILiC0l4kGSj5cSXLmncb">Save Multiple URLs_快速获取网页中URL的浏览器插件 | 杨CC 技术录</a></li>
+<li><span class="ext">doc</span><a href="https://hyphen.ycc77.cn/n/GEiJwJehpiXVSSkKfjQcTTMvnUe">GitHub - vam876/FastBurp: FastBurp 是一款专为网络安全测试和Web开发设计的浏览器扩展工具。它通过利用Chrome浏览器的原生调试API，实现了无证书的HTTPS流量拦截、修改和重放，并结合AI技术提供智能</a></li>
+<li><span class="ext">doc</span><a href="https://hyphen.ycc77.cn/n/JeblwKys2i28yWkBrGecNHsKnZe">绕过目录403的24种绕过方式 | 杨CC 技术录</a></li>
+<li><span class="ext">doc</span><a href="https://hyphen.ycc77.cn/n/DXr3wAaAUiyu4rkwaAhcggeznZf">绕过虚拟机检测教程 | 杨CC 技术录</a></li>
+<li><span class="ext">doc</span><a href="https://hyphen.ycc77.cn/n/NqrdwHfeEi9XLsk0dOFctUCGnRh">2025年20W+的Nuclei-POC介绍 | 杨CC 技术录</a></li>
+<li><span class="ext">doc</span><a href="https://hyphen.ycc77.cn/n/C1i8wGoE9iEnaQkJym6cZC4gnP9">解读一下CVE-2025-55182 漏洞扫描器中的恶意代码. | 杨CC 技术录</a></li>
+<li><span class="ext">doc</span><a href="https://hyphen.ycc77.cn/n/HiLUwx4SmiC4uQkDSrGckfR1nVf">AI扫描王</a></li>
+<li><span class="ext">doc</span><a href="https://hyphen.ycc77.cn/n/IFjSwQITui4T54koiV2crAe1nLf">解密家用路由器 0Day 漏洞挖掘技术</a></li>
+<li><span class="ext">doc</span><a href="https://hyphen.ycc77.cn/n/Dfsgwa7JoiI1u5kGZxgckyE6nUt">Python3 反爬虫原理与绕过</a></li>
+<li><span class="ext">doc</span><a href="https://hyphen.ycc77.cn/n/M0mYwm09jirAXCkEXMscdxdznBc">BurpSuite靶场</a></li>
+<li><span class="ext">doc</span><a href="https://hyphen.ycc77.cn/n/L30IwEMwyih3askjGXYcDVKGnWA">Wireshark - 非常强大的抓包工具</a></li>
+<li><span class="ext">doc</span><a href="https://hyphen.ycc77.cn/n/BkHBwrKmxi8pS8ktskHcVYjJn6d">CVE-2025-24813-POC+EXP</a></li>
+<li><span class="ext">doc</span><a href="https://hyphen.ycc77.cn/n/NDBXw4ySaieIqkkzUkpcPuainab">杨CC精选的高分poc(少数且会持续更新的资源)</a></li>
+<li><span class="ext">doc</span><a href="https://hyphen.ycc77.cn/n/M2tOwIavOidZDYkshWXcIsnpnbe">Burp Suite-26.2破解汉化版</a></li>
+<li><span class="ext">doc</span><a href="https://hyphen.ycc77.cn/n/YxkRwjxUfiUxjjkMvqMclqxjngh">XSS-FUZZ字典</a></li>
+<li><span class="ext">doc</span><a href="https://hyphen.ycc77.cn/n/EhDMwgzkEiO2wikZ33pcocSUnbg">XSS-SEC靶场-前21关通过流程</a></li>
+<li><span class="ext">doc</span><a href="https://hyphen.ycc77.cn/n/J7bpwKNU3ixhK3kH5pvcJVy1nnf">小程序强制F12(支持抓包-分析等)-WMPFDebugger</a></li>
+<li><span class="ext">doc</span><a href="https://hyphen.ycc77.cn/n/TXHhwQyvKipHgSkYnsDci58Xnnf">UploadRanger-263+种绕过技术检测和自动化扫描</a></li>
+</ul></div>
+
+  <div class="footer">
+    <div>壹条杠数字资产分享中心 · https://hyphen.ycc77.cn</div>
+    <div style="margin-top:6px">资源来自互联网 · 如有广告请勿相信</div>
+  </div>
+</div>
+
+</body>
+</html>

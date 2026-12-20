@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Allow: /n/
+Allow: /search
+Disallow: /*.json$
+Disallow: /*.png$
+Disallow: /*.jpg$
+
+Sitemap: https://hyphen.ycc77.cn/sitemap.xml

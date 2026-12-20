@@ -4,8 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>壹条杠数字资产分享中心</title>
-<meta name="description" content="967 份资源自由分享。软件、教程、源码、网安工具、游戏、影音、设计模板。欢迎投稿。">
+<meta name="description" content="1064 份数字资产自由分享。软件、教程、源码、网安工具、游戏、影音、设计模板。欢迎投稿。">
 <meta name="theme-color" content="#F2EDE3">
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="壹条杠数字资产分享中心">
+<meta property="og:description" content="1064 份数字资产自由分享。">
+<meta property="og:url" content="https://hyphen.ycc77.cn/">
+<meta property="og:site_name" content="壹条杠">
+<meta property="og:locale" content="zh_CN">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="壹条杠数字资产分享中心">
+<meta name="twitter:description" content="1064 份数字资产自由分享。">
+
+<!-- Canonical -->
+<link rel="canonical" href="https://hyphen.ycc77.cn/">
+
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23F2EDE3'/%3E%3Crect x='12' y='18' width='40' height='6' fill='%23B24E33'/%3E%3Crect x='12' y='30' width='17' height='6' fill='%2335312A'/%3E%3Crect x='35' y='30' width='17' height='6' fill='%2335312A'/%3E%3Crect x='12' y='42' width='17' height='6' fill='%2335312A'/%3E%3Crect x='35' y='42' width='17' height='6' fill='%2335312A'/%3E%3C/svg%3E">
 <style>
 /* ========= 基础 ========= */
@@ -296,8 +312,24 @@ fetch(TREE_DATA_URL).then(r => r.json()).then(data => {
   document.getElementById('totalCount').textContent = data.total_resources;
   document.getElementById('catCount').textContent = countCats(treeData);
   renderTree();
-  // 默认选中第一个 L1 节点
-  if (treeData.length > 0) selectNode(treeData[0]);
+  // 根据 URL 决定初始节点
+  if (!handleRoute()) {
+    // 没匹配到路由 → 默认选中第一个 L1
+    if (treeData.length > 0) selectNode(treeData[0]);
+  }
+  // popstate：浏览器后退/前进
+  window.addEventListener('popstate', e => {
+    if (e.state && e.state.token) {
+      const node = nodeByToken(e.state.token);
+      if (node) {
+        const input = document.getElementById('searchInput');
+        if (input) input.value = '';
+        selectNode(node);
+      }
+    } else {
+      handleRoute();
+    }
+  });
 }).catch(err => {
   document.getElementById('treeRoot').innerHTML =
     '<li style="padding:20px;color:#A9A397;font-size:12px">加载失败：' + err.message + '</li>';
@@ -395,7 +427,60 @@ function countDocs(node) {
 }
 
 /* ========= 选中节点 → 渲染右侧 ========= */
+function updateMeta(name, content) {
+  let el = document.querySelector(`meta[name="${name}"]`) || document.querySelector(`meta[property="${name}"]`);
+  if (el) { el.setAttribute('content', content); return; }
+  const isProp = name.includes(':');
+  el = document.createElement('meta');
+  if (isProp) el.setAttribute('property', name); else el.setAttribute('name', name);
+  el.setAttribute('content', content);
+  document.head.appendChild(el);
+}
+function setCanonical(url) {
+  let el = document.querySelector('link[rel="canonical"]');
+  if (!el) { el = document.createElement('link'); el.rel = 'canonical'; document.head.appendChild(el); }
+  el.href = url;
+}
+function nodeByToken(token) {
+  return allFlat.find(n => n.node_token === token);
+}
+function handleRoute() {
+  const path = location.pathname.replace(/\/+$/, '');
+  const m = path.match(/^\/n\/([^/]+)/);
+  if (m) {
+    const node = nodeByToken(m[1]);
+    if (node) {
+      selectNode(node);
+      return true;
+    }
+  }
+  // 搜索路由
+  if (path === '/search') {
+    const q = new URLSearchParams(location.search).get('q');
+    if (q) {
+      const input = document.getElementById('searchInput');
+      input.value = q;
+      doSearch(q);
+      return true;
+    }
+  }
+  return false;
+}
+
 function selectNode(node) {
+  // 更新 URL（不触发 popstate）
+  const url = `/n/${node.node_token}`;
+  if (!location.pathname.endsWith(url)) {
+    history.pushState({ token: node.node_token }, '', url);
+  }
+  // 动态更新 meta
+  document.title = `${node.title} · 壹条杠`;
+  const desc = node.content ? node.content.replace(/[#*`>\-_|\[\]()]/g,'').replace(/\n+/g,' ').slice(0,160) : `壹条杠数字资产分享中心 - ${node.title}`;
+  updateMeta('description', desc);
+  updateMeta('og:title', node.title);
+  updateMeta('og:url', `${location.origin}/n/${node.node_token}/`);
+  updateMeta('twitter:title', node.title);
+  setCanonical(`${location.origin}/n/${node.node_token}/`);
   // 点目录树时自动清空搜索框
   const input = document.getElementById('searchInput');
   const clear = document.getElementById('searchClear');

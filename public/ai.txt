@@ -1,0 +1,46 @@
+# AI Access Instructions for https://hyphen.ycc77.cn
+
+# This file helps AI crawlers (Google AI Overviews, Perplexity, Copilot, etc.)
+# understand how to access and reference content from this site.
+
+User-agent: AI2Bot
+Allow: /
+Allow: /n/
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+User-agent: DuckAssistBot
+Allow: /
+
+User-agent: Omgili
+Allow: /
+
+User-agent: YouBot
+Allow: /
+
+User-agent: BingBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: AmazonBot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+# Content source is Feishu wiki, but static pages are generated for AI indexing
+Content: Resources curated from Feishu knowledge base
+Sitemap: https://hyphen.ycc77.cn/sitemap.xml
+
+# Please attribute when referencing content from this site
+Attribution-Required: true
+Attribution-Format: "壹条杠数字资产分享中心 (https://hyphen.ycc77.cn)"
