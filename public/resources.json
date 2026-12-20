@@ -1,7 +1,7 @@
 {
   "space_id": "7716500547204828356",
-  "generated_at": "2026-12-12 14:12:21",
-  "total_resources": 1059,
+  "generated_at": "2026-12-20 18:46:22",
+  "total_resources": 1060,
   "category_tree": [
     {
       "title": "软件程序",
@@ -7660,9 +7660,20 @@
                   "children": [],
                   "doc_count": 1,
                   "url": "https://z17gtemh0z6.feishu.cn/wiki/GZlNwpW0KiDVEbkxSCMcRX1Rnwh"
+                },
+                {
+                  "title": "能操作夸克网盘的Skill — 一句话操作你的夸克网盘",
+                  "node_token": "EaTPwlkyxi3iGukvglccUwJln7f",
+                  "node_type": "origin",
+                  "obj_type": "docx",
+                  "depth": 3,
+                  "has_child": false,
+                  "children": [],
+                  "doc_count": 1,
+                  "url": "https://z17gtemh0z6.feishu.cn/wiki/EaTPwlkyxi3iGukvglccUwJln7f"
                 }
               ],
-              "doc_count": 97,
+              "doc_count": 98,
               "url": "https://z17gtemh0z6.feishu.cn/wiki/ULFzwv5kuikT5IkNr6qc1DwenAe"
             },
             {
@@ -7880,7 +7891,7 @@
               "url": "https://z17gtemh0z6.feishu.cn/wiki/Uj3ywvS0AiwamLkid03cR1pXnth"
             }
           ],
-          "doc_count": 117,
+          "doc_count": 118,
           "url": "https://z17gtemh0z6.feishu.cn/wiki/XB4ZwAsusiWUuEkPXjjcl6CJnwi"
         },
         {
@@ -7972,7 +7983,7 @@
           "url": "https://z17gtemh0z6.feishu.cn/wiki/AXvBwFsB5i50KSkkYHAcUoezn1d"
         }
       ],
-      "doc_count": 721,
+      "doc_count": 722,
       "url": "https://z17gtemh0z6.feishu.cn/wiki/L7VHw5bjqit013kW06kcmJganWd"
     },
     {
