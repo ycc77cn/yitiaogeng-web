@@ -189,23 +189,6 @@ button{font-family:inherit;cursor:pointer}
   .topbar{padding:12px 16px}
 }
 
-/* ========= 固定条目（合作伙伴） ========= */
-.tree-fixed{margin-top:auto;padding:12px 0;border-top:1px solid var(--border)}
-.fixed-item{display:flex;align-items:center;gap:8px;padding:10px 14px;cursor:pointer;color:var(--ink-faint);font-size:13px;border-radius:0 8px 8px 0;transition:background .15s}
-.fixed-item:hover{background:var(--border-hover);color:var(--ink)}
-.fixed-item[data-active="true"]{background:var(--accent-soft);color:var(--accent);font-weight:500}
-.fixed-icon{font-size:14px}
-.fixed-label{flex:1}
-.fixed-arrow{opacity:.5;font-size:12px}
-.partners-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-top:16px}
-.partner-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px;transition:transform .15s,box-shadow .15s;display:flex;flex-direction:column;gap:12px;text-decoration:none;color:inherit;cursor:pointer}
-.partner-card:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,0,0,.06);text-decoration:none}
-.partner-logo{width:40px;height:40px;border-radius:8px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:var(--border-hover);overflow:hidden}
-.partner-logo img{width:100%;height:100%;object-fit:contain}
-.partner-logo-placeholder{font-size:14px;font-weight:600;color:var(--ink-faint);letter-spacing:.5px}
-.partner-top{display:flex;align-items:center;gap:12px}
-.partner-card h3{font-size:15px;margin:0;color:var(--ink)}
-.partner-card p{font-size:13px;color:var(--ink-faint);margin:0;line-height:1.6}
 </style>
 </head>
 <body>
@@ -247,14 +230,6 @@ button{font-family:inherit;cursor:pointer}
     </div>
     <ul class="tree tree-root" id="treeRoot"><!-- JS 注入 --></ul>
 
-    <!-- 固定条目：合作伙伴（不走飞书数据） -->
-    <div class="tree-fixed">
-      <div class="fixed-item" id="partnersBtn" data-active="false">
-        <span class="fixed-icon">🤝</span>
-        <span class="fixed-label">合作伙伴</span>
-        <span class="fixed-arrow">›</span>
-      </div>
-    </div>
   </aside>
 
   <!-- 右侧内容 -->
@@ -338,14 +313,23 @@ function renderTree() {
       }
     });
   });
-  // 默认展开第一个 L1
-  if (treeData.length > 0) {
-    const first = treeData[0];
-    const children = document.querySelector(`.children[data-parent="${first.node_token}"]`);
-    const row = document.querySelector(`.node-row[data-token="${first.node_token}"] .toggle`);
+  // 默认展开：第一个 L1 + 合作中心
+  const expandTokens = new Set();
+  if (treeData.length > 0) expandTokens.add(treeData[0].node_token);
+  // 按标题找"合作中心"节点（不管在哪个层级）
+  function findExpand(nodes) {
+    for (const n of nodes) {
+      if (n.title === '合作中心') expandTokens.add(n.node_token);
+      if (n.children) findExpand(n.children);
+    }
+  }
+  findExpand(treeData);
+  expandTokens.forEach(token => {
+    const children = document.querySelector(`.children[data-parent="${token}"]`);
+    const row = document.querySelector(`.node-row[data-token="${token}"] .toggle`);
     if (children) children.classList.add('open');
     if (row) row.classList.add('expanded');
-  }
+  });
 }
 
 function renderTreeNode(node) {
@@ -386,9 +370,6 @@ function selectNode(node) {
     input.value = '';
     clear.style.display = 'none';
   }
-  // 取消合作伙伴高亮
-  const pb = document.getElementById('partnersBtn');
-  if (pb) pb.dataset.active = 'false';
   // 清除 active
   document.querySelectorAll('.node-row.active').forEach(r => r.classList.remove('active'));
   // 设置 active
@@ -545,6 +526,16 @@ function doSearch(kw) {
         }
       });
     });
+    // 默认展开：第一个 L1 + 合作中心
+    const expandTokens2 = new Set();
+    if (treeData.length > 0) expandTokens2.add(treeData[0].node_token);
+    (function fe(nodes) { for (const n of nodes) { if (n.title === '合作中心') expandTokens2.add(n.node_token); if (n.children) fe(n.children); } })(treeData);
+    expandTokens2.forEach(tk => {
+      const ch = document.querySelector(`.children[data-parent="${tk}"]`);
+      const tg = document.querySelector(`.node-row[data-token="${tk}"] .toggle`);
+      if (ch) ch.classList.add('open');
+      if (tg) tg.classList.add('expanded');
+    });
     return;
   }
   clear.style.display = 'block';
@@ -623,70 +614,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   clear.addEventListener('click', () => { input.value = ''; doSearch(''); input.focus(); });
 
-  // 合作伙伴按钮
-  document.getElementById('partnersBtn').addEventListener('click', () => {
-    showPartners();
-  });
 });
-
-/* ========= 合作伙伴 ========= */
-function showPartners() {
-  // 清除搜索
-  const input = document.getElementById('searchInput');
-  const clear = document.getElementById('searchClear');
-  if (input.value) { input.value = ''; clear.style.display = 'none'; }
-
-  // 高亮固定条目
-  document.getElementById('partnersBtn').dataset.active = 'true';
-  // 取消树节点高亮
-  document.querySelectorAll('.node-row.active').forEach(r => r.classList.remove('active'));
-
-  const area = document.getElementById('contentArea');
-  area.innerHTML = `
-    <div class="breadcrumb"><span>合作伙伴</span></div>
-    <h1 class="page-title">🤝 合作伙伴</h1>
-    <p class="page-desc">一起玩的朋友，互惠互利，共同成长。</p>
-    <div class="partners-grid">
-      ${PARTNERS.map(p => `
-        <a class="partner-card" href="${p.url}" target="_blank" rel="noopener">
-          <div class="partner-top">
-            <div class="partner-logo">
-              ${p.logo
-                ? `<img src="${p.logo}" alt="${p.name}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><span class="partner-logo-placeholder" style="display:none">${escapeHtml((p.name||'').slice(0,1))}</span>`
-                : `<span class="partner-logo-placeholder">${escapeHtml((p.name||'').slice(0,1))}</span>`
-              }
-            </div>
-            <h3>${escapeHtml(p.name)}</h3>
-          </div>
-          <p>${escapeHtml(p.desc)}</p>
-        </a>
-      `).join('')}
-    </div>
-  `;
-}
-
-// 合作伙伴数据（硬编码，不走飞书）
-const PARTNERS = [
-  {
-    name: 'B站 · 疯狂的杨CC',
-    desc: '壹条杠数字资产分享中心创始人，Trae Fellow，邯郸AI星火荟联合发起人。',
-    url: 'https://space.bilibili.com/500076166?spm_id_from=333.1007.0.0',
-    logo: 'https://www.bilibili.com/favicon.ico'
-  },
-  {
-    name: '朝阳云',
-    desc: '便宜好用的服务器购买渠道，同时也是本站的站点服务商。',
-    url: 'https://cdse888.cn/',
-    logo: ''  // 正在迭代，暂无 logo
-  },
-  {
-    name: 'Ustat',
-    desc: '本站使用的第三方访问统计服务，精准、轻量、免费。',
-    url: 'https://ustat.com/?k=20',
-    logo: './public/ustat-logo.png'
-  },
-  // 未来追加合作伙伴直接在这追加
-];
 </script>
 <!-- ustat 统计 -->
 <script async src="https://01a26600-7989-77d1-93d4-524948996256.spst2.com/ustat.js"></script>
