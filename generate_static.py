@@ -17,7 +17,6 @@ import time
 from html import escape
 
 DOMAIN = "https://hyphen.ycc77.cn"
-BASE_PATH = "yitiaogeng-web/public"
 ROOT = os.path.dirname(os.path.abspath(__file__))
 PUBLIC = os.path.join(ROOT, "public")
 
@@ -480,8 +479,8 @@ def main():
 
     print(f'📊 读取 resources.json: {total} 份资源, 生成时间 {gen_time}')
 
-    # 清理旧文件
-    n_dir = os.path.join(PUBLIC, 'n')
+    # 清理旧文件（静态页面放根目录 n/，不是 public/n/）
+    n_dir = os.path.join(ROOT, 'n')
     if os.path.exists(n_dir):
         import shutil
         shutil.rmtree(n_dir)
@@ -555,7 +554,7 @@ def main():
             f'</url>'
         )
     sitemap.append('</urlset>')
-    sitemap_path = os.path.join(PUBLIC, 'sitemap.xml')
+    sitemap_path = os.path.join(ROOT, 'sitemap.xml')
     with open(sitemap_path, 'w', encoding='utf-8') as f:
         f.write('\n'.join(sitemap))
     print(f'  ✅ sitemap.xml: {len(sitemap_urls)} 个 URL')
@@ -572,7 +571,7 @@ Disallow: /*.jpg$
 
 Sitemap: {DOMAIN}/sitemap.xml
 '''
-    robots_path = os.path.join(PUBLIC, 'robots.txt')
+    robots_path = os.path.join(ROOT, 'robots.txt')
     with open(robots_path, 'w', encoding='utf-8') as f:
         f.write(robots)
     print('  ✅ robots.txt')
@@ -626,7 +625,7 @@ Sitemap: {DOMAIN}/sitemap.xml
 Attribution-Required: true
 Attribution-Format: "壹条杠数字资产分享中心 ({DOMAIN})"
 '''
-    ai_path = os.path.join(PUBLIC, 'ai.txt')
+    ai_path = os.path.join(ROOT, 'ai.txt')
     with open(ai_path, 'w', encoding='utf-8') as f:
         f.write(ai_txt)
     print('  ✅ ai.txt')
