@@ -216,11 +216,16 @@ PAGE_TEMPLATE = '''<!doctype html>
 <meta property="og:url" content="{canonical}">
 <meta property="og:site_name" content="壹条杠数字资产分享中心">
 <meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="{domain}/og-image.svg">
+<meta property="og:image:type" content="image/svg+xml">
+<meta property="og:image:width" content="64">
+<meta property="og:image:height" content="64">
 
 <!-- Twitter Card -->
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{title}">
 <meta name="twitter:description" content="{description}">
+<meta name="twitter:image" content="{domain}/og-image.svg">
 
 <!-- JSON-LD -->
 <script type="application/ld+json">{jsonld_raw}</script>
@@ -652,11 +657,16 @@ Attribution-Format: "壹条杠数字资产分享中心 ({DOMAIN})"
 <meta property="og:url" content="{DOMAIN}/">
 <meta property="og:site_name" content="壹条杠">
 <meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="{DOMAIN}/og-image.svg">
+<meta property="og:image:type" content="image/svg+xml">
+<meta property="og:image:width" content="64">
+<meta property="og:image:height" content="64">
 
 <!-- Twitter Card -->
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="壹条杠数字资产分享中心">
 <meta name="twitter:description" content="{total} 份数字资产自由分享。">
+<meta name="twitter:image" content="{DOMAIN}/og-image.svg">
 
 <!-- Canonical -->
 <link rel="canonical" href="{DOMAIN}/">
