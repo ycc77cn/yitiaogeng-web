@@ -300,7 +300,7 @@ button{font-family:inherit;cursor:pointer}
   <aside class="sidebar">
     <div class="tree-head">分类 · Categories</div>
     <div class="tree-summary">
-      当前共 <strong id="totalCount">—</strong> 份资源 · <strong id="catCount">—</strong> 个分类
+      当前共 <strong id="totalCount">—</strong> 份数字资产 · <strong id="catCount">—</strong> 个分类
     </div>
     <div class="sidebar-search">
       <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
@@ -542,7 +542,7 @@ function selectNode(node) {
     <div class="node-header">
       <h1 class="node-title-lg">${escapeHtml(node.title)}</h1>
       <div class="node-meta">
-        <span class="pill">${docCount} 份资源</span>
+        <span class="pill">${docCount} 份数字资产</span>
         ${!selfHasContent && childCats.length > 0 ? `<span class="pill">${childCats.length} 个子分类</span>` : ''}
         ${node.children && node.children.length > 0 ? `<span class="pill">${node.children.length} 个子节点</span>` : ''}
       </div>

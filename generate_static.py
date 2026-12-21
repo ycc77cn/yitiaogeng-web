@@ -319,7 +319,7 @@ html,body{{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:
   <h1 class="h1">{title}</h1>
 
   <div class="meta">
-    <span class="pill">{doc_count} 份资源</span>
+    <span class="pill">{doc_count} 份数字资产</span>
     <span>{l1_title}</span>
     <a href="{feishu_url}" target="_blank" rel="noopener">在飞书知识库中查看 →</a>
   </div>
@@ -460,7 +460,7 @@ def render_content_py(node, ancestors, tree):
 <div class="node-header">
   <h1 class="node-title-lg">{escape(node["title"])}</h1>
   <div class="node-meta">
-    <span class="pill">{doc_count} 份资源</span>
+    <span class="pill">{doc_count} 份数字资产</span>
     {'' if self_has_content or not child_cats else f'<span class="pill">{len(child_cats)} 个子分类</span>'}
     {f'<span class="pill">{len(children)} 个子节点</span>' if children else ''}
   </div>
