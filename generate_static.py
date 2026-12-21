@@ -386,85 +386,214 @@ def build_jsonld(node, ancestors):
     return json.dumps(ld, ensure_ascii=False)
 
 
-def generate_node_html(node, ancestors):
-    """为单个节点生成完整 HTML"""
+# ========== Python 版 SPA 渲染 ==========
+def count_docs_py(node):
+    """Python 版 countDocs：递归统计节点 doc_count"""
+    if 'doc_count' in node:
+        return node['doc_count']
+    c = 0
+    for child in node.get('children', []):
+        if child.get('node_type') == 'origin' and child.get('obj_type') == 'docx':
+            c += 1
+        c += count_docs_py(child)
+    return c
+
+
+def render_tree_node_py(node, active_token, depth=0):
+    """Python 版 renderTreeNode"""
+    has_children = bool(node.get('children'))
+    doc_count = count_docs_py(node)
+    toggle_icon = '▶' if has_children else ''
+    token = node['node_token']
+    active_class = ' active' if token == active_token else ''
+    indent = depth * 12
+
+    html = f'''<li class="node">
+  <div class="node-row{active_class}" data-token="{token}" style="padding-left:{12 + indent}px">
+    <span class="toggle">{toggle_icon}</span>
+    <span class="node-label">{escape(node["title"])}</span>
+    <span class="node-count">{doc_count}</span>
+  </div>'''
+
+    if has_children:
+        # 默认展开：第一个 L1 + 合作中心 + 所有祖先
+        default_expand = True  # 简化：全部展开
+        children_class = 'children open' if default_expand else 'children'
+        html += f'<ul class="{children_class}" data-parent="{token}">'
+        for child in node['children']:
+            html += render_tree_node_py(child, active_token, depth + 1)
+        html += '</ul>'
+
+    html += '</li>'
+    return html
+
+
+def render_tree_py(tree, active_token):
+    """Python 版 renderTree"""
+    return ''.join(render_tree_node_py(n, active_token) for n in tree)
+
+
+def build_breadcrumb_py(ancestors, current):
+    """和 build_breadcrumb 一样但用 SPA 格式"""
+    parts = [f'<a href="{DOMAIN}/">首页</a>']
+    for a in ancestors:
+        parts.append(f'<a href="{DOMAIN}/n/{a["node_token"]}/">{escape(a["title"])}</a>')
+    parts.append(f'<span>{escape(current["title"])}</span>')
+    return ' › '.join(parts)
+
+
+def render_content_py(node, ancestors, tree):
+    """Python 版 selectNode — 渲染右侧内容区域"""
+    # 找孩子
+    children = node.get('children', [])
+    child_docs = [c for c in children if c.get('node_type') == 'origin' and c.get('obj_type') == 'docx']
+    child_cats = [c for c in children if c.get('node_type') != 'origin' or c.get('has_child')]
+    self_has_content = bool(node.get('content'))
+    inline_docs = [d for d in child_docs if d.get('content')]
+    link_docs = [d for d in child_docs if not d.get('content')]
+    doc_count = count_docs_py(node)
+
+    breadcrumb = build_breadcrumb_py(ancestors, node)
+
+    parts = []
+    parts.append(f'''<nav class="breadcrumb">{breadcrumb}</nav>
+<div class="node-header">
+  <h1 class="node-title-lg">{escape(node["title"])}</h1>
+  <div class="node-meta">
+    <span class="pill">{doc_count} 份资源</span>
+    {'' if self_has_content or not child_cats else f'<span class="pill">{len(child_cats)} 个子分类</span>'}
+    {f'<span class="pill">{len(children)} 个子节点</span>' if children else ''}
+  </div>
+  <a class="node-link" href="{node.get("url","")}" target="_blank" rel="noopener">在飞书知识库中查看 →</a>
+</div>''')
+
+    if self_has_content:
+        parts.append(f'<div class="inline-block" style="margin-bottom:0;padding:0;border:none;background:none"><div class="md-content">{render_md(node["content"])}</div></div>')
+
+    if not self_has_content and child_cats:
+        items = ''.join(f'<li class="cat-item" style="cursor:pointer" data-token="{c["node_token"]}"><span class="doc-icon" style="background:#35312A"></span><a href="javascript:void(0)">{escape(c["title"])} <span style="color:#A9A397;font-size:11px;font-family:var(--mono);margin-left:6px">({count_docs_py(c)})</span></a><span class="doc-arrow">▶</span></li>' for c in child_cats)
+        parts.append(f'<div class="section-title">子分类 · {len(child_cats)}</div><ul class="doc-list">{items}</ul>')
+
+    if not self_has_content and inline_docs:
+        parts.append(''.join(f'<div class="inline-block"><div class="section-title">{escape(d["title"])}</div><div class="md-content">{render_md(d["content"])}</div><div class="inline-meta"><a href="{d.get("url","")}" target="_blank" rel="noopener" class="inline-more">在飞书中查看原文 →</a></div></div>' for d in inline_docs))
+
+    if not self_has_content and link_docs:
+        items = ''.join(f'<li><span class="doc-icon"></span><a href="{d.get("url","")}" target="_blank" rel="noopener">{escape(d["title"])}</a><span class="doc-arrow">↗</span></li>' for d in link_docs)
+        parts.append(f'<div class="section-title">资源文档 · {len(link_docs)}</div><ul class="doc-list">{items}</ul>')
+
+    if not self_has_content and not child_docs and not child_cats:
+        parts.append('<div class="empty-state"><div class="big">∅</div>这个分类下暂时没有资源<br>可以去投稿分享，或在飞书中查看介绍</div>')
+
+    return '\n'.join(parts)
+
+
+def generate_node_html(node, ancestors, index_html, tree):
+    """为单个节点生成完整 HTML — 用 index.html 当模板，预渲染 DOM"""
     token = node['node_token']
     url = f"{DOMAIN}/n/{token}"
-    feishu_url = node.get('url', '')
 
     # 描述
     desc_text = node.get('content') or node.get('title', '')
     description = truncate_desc(desc_text)
 
-    # L1 标题
-    l1_title = ancestors[0]['title'] if ancestors else ''
-
-    # 面包屑
-    breadcrumb = build_breadcrumb(ancestors, node)
-
     # JSON-LD
     jsonld = build_jsonld(node, ancestors)
 
-    # 正文
-    body_parts = []
+    # 预渲染内容
+    tree_html = render_tree_py(tree, token)
+    content_html = render_content_py(node, ancestors, tree)
 
-    # 有 content → 直接渲染 markdown
-    if node.get('content'):
-        body_parts.append(f'<div class="md-content">{render_md(node["content"])}</div>')
-
-    # 有子节点 → 列出子节点
-    children = node.get('children', [])
-    cat_children = [c for c in children if c.get('has_child')]
-    doc_children = [c for c in children if not c.get('has_child')]
-
-    if cat_children:
-        body_parts.append('<div class="section"><div class="section-title">子分类</div>')
-        body_parts.append('<ul class="cat-list">')
-        for c in cat_children:
-            nurl = f"{DOMAIN}/n/{c['node_token']}"
-            body_parts.append(
-                f'<li><a href="{nurl}">{escape(c["title"])}'
-                f'<span class="count">{c.get("doc_count", 0)} 份</span></a></li>'
-            )
-        body_parts.append('</ul></div>')
-
-    if doc_children:
-        body_parts.append('<div class="section"><div class="section-title">资源列表</div>')
-        body_parts.append('<ul class="doc-list">')
-        for d in doc_children:
-            nurl = f"{DOMAIN}/n/{d['node_token']}"
-            body_parts.append(
-                f'<li><span class="ext">doc</span>'
-                f'<a href="{nurl}">{escape(d["title"])}</a></li>'
-            )
-        body_parts.append('</ul></div>')
-
-    # 叶子 docx 没有 content → 显示基本信息 + 飞书链接
-    if not node.get('content') and not children:
-        body_parts.append(
-            f'<div class="section"><div class="section-title">资源信息</div>'
-            f'<div class="md-content">'
-            f'<p><strong>资源名称：</strong>{escape(node["title"])}</p>'
-            f'<p><strong>所属分类：</strong>{escape(" / ".join([a["title"] for a in ancestors]))}</p>'
-            f'<p><strong>查看原文：</strong>'
-            f'<a href="{feishu_url}" target="_blank" rel="noopener" class="md-link">飞书知识库 ↗</a></p>'
-            f'</div></div>'
-        )
-
-    body_html = '\n'.join(body_parts)
-
-    html = PAGE_TEMPLATE.format(
-        domain=DOMAIN,
-        title=escape(node['title']),
-        description=escape(description),
-        canonical=url,
-        feishu_url=feishu_url,
-        breadcrumb=breadcrumb,
-        doc_count=node.get('doc_count', 0),
-        l1_title=escape(l1_title) if l1_title else '',
-        body=body_html,
-        jsonld_raw=jsonld,  # JSON-LD 直接放，不 escape
+    # 预加载 state（SPA 启动时直接用，跳过 fetch）
+    preload_state = json.dumps(
+        {"treeData": tree, "preselectToken": token},
+        ensure_ascii=False
     )
+
+    # 在模板里做替换
+    html = index_html
+
+    # 1. 更新 title
+    new_title = f'<title>{escape(node["title"])} · 壹条杠</title>'
+    html = re.sub(r'<title>.*?</title>', lambda _: new_title, html)
+
+    # 2. 更新 description
+    new_desc = f'<meta name="description" content="{escape(description)}"'
+    html = re.sub(r'<meta name="description" content="[^"]*"', lambda _: new_desc, html)
+
+    # 3. 更新 OG
+    new_og_title = f'<meta property="og:title" content="{escape(node["title"])}"'
+    html = re.sub(r'<meta property="og:title" content="[^"]*"', lambda _: new_og_title, html)
+    new_og_desc = f'<meta property="og:description" content="{escape(description)}"'
+    html = re.sub(r'<meta property="og:description" content="[^"]*"', lambda _: new_og_desc, html)
+    new_og_url = f'<meta property="og:url" content="{url}"'
+    html = re.sub(r'<meta property="og:url" content="[^"]*"', lambda _: new_og_url, html)
+
+    # 4. 更新 Twitter
+    new_tw_title = f'<meta name="twitter:title" content="{escape(node["title"])}"'
+    html = re.sub(r'<meta name="twitter:title" content="[^"]*"', lambda _: new_tw_title, html)
+    new_tw_desc = f'<meta name="twitter:description" content="{escape(description)}"'
+    html = re.sub(r'<meta name="twitter:description" content="[^"]*"', lambda _: new_tw_desc, html)
+
+    # 5. 更新 canonical
+    if '<link rel="canonical"' in html:
+        html = re.sub(r'<link rel="canonical"[^>]*>', lambda _: f'<link rel="canonical" href="{url}">', html)
+    else:
+        html = html.replace('</head>', f'<link rel="canonical" href="{url}">\n</head>')
+
+    # 6. 注入预加载 state + JSON-LD 到 head
+    inject = f'''<script>window.__PRELOADED_STATE__ = {preload_state};</script>
+<script type="application/ld+json">{jsonld}</script>
+'''
+    html = html.replace('</head>', inject + '</head>')
+
+    # 7. 预渲染分类树
+    html = html.replace(
+        '<ul id="treeRoot"></ul>',
+        f'<ul id="treeRoot">{tree_html}</ul>'
+    )
+
+    # 8. 预渲染右侧内容
+    html = html.replace(
+        '<div id="contentArea"></div>',
+        f'<div id="contentArea">{content_html}</div>'
+    )
+
+    # 9. 把 resources.json 路径改成相对的（因为在 n/xxx/ 下，要回退一级）
+    # SPA 用的是 'public/resources.json'，在 /n/xxx/ 下应该是 '../../public/resources.json'
+    # 但我们有预加载 state 了，JS 会用预加载数据，fetch 只是 fallback
+    html = html.replace(
+        "const TREE_DATA_URL = 'public/resources.json'",
+        "const TREE_DATA_URL = '../../public/resources.json'"
+    )
+
+    # 10. 注入 hydrate script（让 SPA JS 检测到预加载就跳过 fetch）
+    hydrate_script = '''
+<script>
+// Hydrate：如果有预加载 state，跳过 fetch + 首次 render
+(function(){
+  if (window.__PRELOADED_STATE__) {
+    const s = window.__PRELOADED_STATE__;
+    // 覆盖 fetch：让 SPA 的 fetch 拿到预加载数据
+    const _origFetch = window.fetch;
+    window.fetch = function(url) {
+      if (typeof url === 'string' && url.includes('resources.json')) {
+        return Promise.resolve({
+          ok: true,
+          json: () => Promise.resolve({
+            category_tree: s.treeData,
+            total_resources: 0,
+            generated_at: ''
+          })
+        });
+      }
+      return _origFetch.apply(this, arguments);
+    };
+  }
+})();
+</script>
+'''
+    html = html.replace('<script>', hydrate_script + '<script>', 1)
+
     return html
 
 
@@ -483,6 +612,12 @@ def main():
     gen_time = data.get('generated_at', time.strftime('%Y-%m-%d %H:%M:%S'))
 
     print(f'📊 读取 resources.json: {total} 份资源, 生成时间 {gen_time}')
+
+    # 读 index.html 当模板
+    index_html_path = os.path.join(ROOT, 'index.html')
+    with open(index_html_path, 'r', encoding='utf-8') as f:
+        index_html = f.read()
+    print('📄 读取 index.html 当模板')
 
     # 清理旧文件（静态页面放根目录 n/，不是 public/n/）
     n_dir = os.path.join(ROOT, 'n')
@@ -508,7 +643,7 @@ def main():
     for node, ancestors in all_nodes:
         token = node['node_token']
         # 生成 HTML
-        html = generate_node_html(node, ancestors)
+        html = generate_node_html(node, ancestors, index_html, tree)
         # 写入 public/n/{token}/index.html
         out_dir = os.path.join(n_dir, token)
         os.makedirs(out_dir, exist_ok=True)
