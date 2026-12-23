@@ -1,7 +1,7 @@
 {
   "space_id": "7716500547204828356",
-  "generated_at": "2026-12-22 17:12:27",
-  "total_resources": 1067,
+  "generated_at": "2026-12-23 16:33:27",
+  "total_resources": 1068,
   "category_tree": [
     {
       "title": "软件程序",
@@ -6431,9 +6431,21 @@
                   "children": [],
                   "doc_count": 1,
                   "url": "https://z17gtemh0z6.feishu.cn/wiki/FCzdw3H5MiFtM4kibbVcognhngh"
+                },
+                {
+                  "title": "GitHub - icecliffs/ReAMiniAPP: QQ小程序反编译逆向工具 — 红队攻击面分析",
+                  "node_token": "JQJawF4tSicvzkk2OEMcVc0VnFd",
+                  "node_type": "origin",
+                  "obj_type": "docx",
+                  "obj_token": "RQboda3u2oeU9qxxOIUcXU8Dn2b",
+                  "depth": 3,
+                  "has_child": false,
+                  "children": [],
+                  "doc_count": 1,
+                  "url": "https://z17gtemh0z6.feishu.cn/wiki/JQJawF4tSicvzkk2OEMcVc0VnFd"
                 }
               ],
-              "doc_count": 38,
+              "doc_count": 39,
               "url": "https://z17gtemh0z6.feishu.cn/wiki/J9jDwk8BUi4Oemk38k4c24iMnqb"
             },
             {
@@ -7182,7 +7194,7 @@
               "url": "https://z17gtemh0z6.feishu.cn/wiki/Sx74wMjSQiMuDbkFQExccX1Xn5g"
             }
           ],
-          "doc_count": 302,
+          "doc_count": 303,
           "url": "https://z17gtemh0z6.feishu.cn/wiki/Qob7w2IXGiOCMukKd7ycOw6nndg"
         },
         {
@@ -8705,7 +8717,7 @@
           "url": "https://z17gtemh0z6.feishu.cn/wiki/AXvBwFsB5i50KSkkYHAcUoezn1d"
         }
       ],
-      "doc_count": 722,
+      "doc_count": 723,
       "url": "https://z17gtemh0z6.feishu.cn/wiki/L7VHw5bjqit013kW06kcmJganWd"
     },
     {
