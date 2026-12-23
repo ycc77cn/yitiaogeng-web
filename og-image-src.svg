@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#F2EDE3"/>
+  <rect x="0" y="0" width="1200" height="10" fill="#B24E33"/>
+
+  <g transform="translate(600,215)">
+    <rect x="-125" y="-75" width="250" height="37.5" fill="#B24E33"/>
+    <rect x="-125" y="0" width="106.25" height="37.5" fill="#35312A"/>
+    <rect x="18.75" y="0" width="106.25" height="37.5" fill="#35312A"/>
+    <rect x="-125" y="75" width="106.25" height="37.5" fill="#35312A"/>
+    <rect x="18.75" y="75" width="106.25" height="37.5" fill="#35312A"/>
+  </g>
+
+  <text x="600" y="450" text-anchor="middle"
+        font-family="Noto Serif CJK SC, Noto Serif CJK, serif"
+        font-size="92" font-weight="700" fill="#35312A" letter-spacing="8">壹条杠</text>
+
+  <text x="600" y="508" text-anchor="middle"
+        font-family="Noto Sans CJK SC, Noto Sans CJK, sans-serif"
+        font-size="32" fill="#6B655B" letter-spacing="12">数字资产分享中心</text>
+
+  <text x="600" y="575" text-anchor="middle"
+        font-family="Noto Sans CJK SC, monospace"
+        font-size="24" fill="#A9A397" letter-spacing="2">hyphen.ycc77.cn</text>
+</svg>
