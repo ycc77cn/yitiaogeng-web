@@ -39,6 +39,7 @@ Allow: /
 
 # Content source is Feishu wiki, but static pages are generated for AI indexing
 Content: Resources curated from Feishu knowledge base
+Changelog: https://hyphen.ycc77.cn/changelog/
 Sitemap: https://hyphen.ycc77.cn/sitemap.xml
 
 # Please attribute when referencing content from this site

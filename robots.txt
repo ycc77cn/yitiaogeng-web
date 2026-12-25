@@ -1,6 +1,7 @@
 User-agent: *
 Allow: /
 Allow: /n/
+Allow: /changelog/
 Allow: /search
 Disallow: /*.json$
 Disallow: /*.png$

@@ -400,26 +400,24 @@ def count_docs_py(node):
 
 
 def render_tree_node_py(node, active_token, depth=0):
-    """Python 版 renderTreeNode"""
+    """Python 版 renderTreeNode — 与 index.html JS 版标记保持一致"""
     has_children = bool(node.get('children'))
     doc_count = count_docs_py(node)
     toggle_icon = '▶' if has_children else ''
     token = node['node_token']
     active_class = ' active' if token == active_token else ''
-    indent = depth * 12
+    toggle_cls = 'toggle' if has_children else 'toggle leaf'
 
     html = f'''<li class="node">
-  <div class="node-row{active_class}" data-token="{token}" style="padding-left:{12 + indent}px">
-    <span class="toggle">{toggle_icon}</span>
-    <span class="node-label">{escape(node["title"])}</span>
+  <div class="node-row{active_class}" data-token="{token}">
+    <span class="{toggle_cls}">{toggle_icon}</span>
+    <span class="icon"></span>
+    <span class="node-title">{escape(node["title"])}</span>
     <span class="node-count">{doc_count}</span>
   </div>'''
 
     if has_children:
-        # 默认展开：第一个 L1 + 合作中心 + 所有祖先
-        default_expand = True  # 简化：全部展开
-        children_class = 'children open' if default_expand else 'children'
-        html += f'<ul class="{children_class}" data-parent="{token}">'
+        html += f'<ul class="children" data-parent="{token}">'
         for child in node['children']:
             html += render_tree_node_py(child, active_token, depth + 1)
         html += '</ul>'
@@ -431,6 +429,15 @@ def render_tree_node_py(node, active_token, depth=0):
 def render_tree_py(tree, active_token):
     """Python 版 renderTree"""
     return ''.join(render_tree_node_py(n, active_token) for n in tree)
+
+
+def count_cats_py(nodes):
+    """Python 版 countCats：统计有子节点的分类数"""
+    c = 0
+    for n in nodes:
+        if n.get('children'):
+            c += 1 + count_cats_py(n['children'])
+    return c
 
 
 def build_breadcrumb_py(ancestors, current):
@@ -487,7 +494,7 @@ def render_content_py(node, ancestors, tree):
     return '\n'.join(parts)
 
 
-def generate_node_html(node, ancestors, index_html, tree):
+def generate_node_html(node, ancestors, index_html, tree, total=0):
     """为单个节点生成完整 HTML — 用 index.html 当模板，预渲染 DOM"""
     token = node['node_token']
     url = f"{DOMAIN}/n/{token}"
@@ -505,7 +512,7 @@ def generate_node_html(node, ancestors, index_html, tree):
 
     # 预加载 state（SPA 启动时直接用，跳过 fetch）
     preload_state = json.dumps(
-        {"treeData": tree, "preselectToken": token},
+        {"treeData": tree, "preselectToken": token, "total_resources": total},
         ensure_ascii=False
     )
 
@@ -546,24 +553,35 @@ def generate_node_html(node, ancestors, index_html, tree):
 '''
     html = html.replace('</head>', inject + '</head>')
 
-    # 7. 预渲染分类树
+    # 7. 预渲染分类树（兼容新旧两种占位写法）
+    html = html.replace(
+        '<ul class="tree tree-root" id="treeRoot"><!-- JS 注入 --></ul>',
+        f'<ul class="tree tree-root" id="treeRoot">{tree_html}</ul>'
+    )
     html = html.replace(
         '<ul id="treeRoot"></ul>',
         f'<ul id="treeRoot">{tree_html}</ul>'
     )
 
-    # 8. 预渲染右侧内容
+    # 8. 预渲染右侧内容（兼容新旧两种占位写法）
+    html = re.sub(
+        r'<section class="content" id="contentArea">\s*<!-- JS 注入 -->\s*</section>',
+        lambda _: f'<section class="content" id="contentArea">{content_html}</section>',
+        html, count=1
+    )
     html = html.replace(
         '<div id="contentArea"></div>',
         f'<div id="contentArea">{content_html}</div>'
     )
 
-    # 9. 把 resources.json 路径改成相对的（因为在 n/xxx/ 下，要回退一级）
-    # SPA 用的是 'public/resources.json'，在 /n/xxx/ 下应该是 '../../public/resources.json'
-    # 但我们有预加载 state 了，JS 会用预加载数据，fetch 只是 fallback
+    # 9. 把 resources.json / changelog.json 路径改成相对的（n/xxx/ 在下一级）
     html = html.replace(
         "const TREE_DATA_URL = 'public/resources.json'",
         "const TREE_DATA_URL = '../../public/resources.json'"
+    )
+    html = html.replace(
+        "const CHANGELOG_DATA_URL = 'public/changelog.json'",
+        "const CHANGELOG_DATA_URL = '../../public/changelog.json'"
     )
 
     # 10. 注入 hydrate script（让 SPA JS 检测到预加载就跳过 fetch）
@@ -581,7 +599,7 @@ def generate_node_html(node, ancestors, index_html, tree):
           ok: true,
           json: () => Promise.resolve({
             category_tree: s.treeData,
-            total_resources: 0,
+            total_resources: s.total_resources || 0,
             generated_at: ''
           })
         });
@@ -593,6 +611,162 @@ def generate_node_html(node, ancestors, index_html, tree):
 </script>
 '''
     html = html.replace('<script>', hydrate_script + '<script>', 1)
+
+    # 11. 预渲染侧栏统计数字（爬虫 / 无 JS 也能看到真实数字）
+    html = html.replace('<strong id="totalCount">—</strong>', f'<strong id="totalCount">{total}</strong>')
+    html = html.replace('<strong id="catCount">—</strong>', f'<strong id="catCount">{count_cats_py(tree)}</strong>')
+
+    return html
+
+
+# ========== 更新日志页 ==========
+def render_changelog_py(entries, total=0):
+    """Python 版 renderChangelogHtml"""
+    parts = [f'''<nav class="breadcrumb"><a href="{DOMAIN}/">首页</a> <span class="sep">›</span> <span>更新日志</span></nav>
+<div class="node-header">
+  <h1 class="node-title-lg">更新日志</h1>
+  <div class="node-meta"><span class="pill">共 {len(entries)} 条记录</span></div>
+</div>''']
+    if not entries:
+        parts.append('<div class="empty-state"><div class="big">∅</div>暂无更新记录，下次同步开始记录</div>')
+        return '\n'.join(parts)
+
+    for e in entries:
+        before = e.get('total_before', 0)
+        after = e.get('total_after', 0)
+        diff = after - before
+        diff_str = f'+{diff}' if diff >= 0 else str(diff)
+        items = []
+        for a in e.get('added', []):
+            items.append(
+                f'<li class="cl-item add"><span class="cl-tag">+ 新增</span>'
+                f'<a class="cl-title" href="/n/{a["node_token"]}/">{escape(a.get("title", ""))}</a>'
+                f'<span class="cl-path">{escape(a.get("path", ""))}</span></li>'
+            )
+        for r in e.get('removed', []):
+            items.append(
+                f'<li class="cl-item del"><span class="cl-tag">− 删除</span>'
+                f'<span class="cl-title">{escape(r.get("title", ""))}</span>'
+                f'<span class="cl-path">{escape(r.get("path", ""))}</span></li>'
+            )
+        parts.append(f'''<div class="cl-entry">
+  <div class="cl-head"><span class="cl-date">{escape(e.get("date", ""))}</span><span class="cl-delta">{before} → {after} <b>{diff_str}</b></span></div>
+  <ul class="cl-items">{''.join(items)}</ul>
+</div>''')
+    return '\n'.join(parts)
+
+
+def generate_changelog_html(index_html, tree, entries, total=0):
+    """生成 /changelog/ 静态页 — 用 index.html 当模板，预渲染内容"""
+    url = f"{DOMAIN}/changelog/"
+    title = "数字资产更新日志 · 壹条杠"
+    description = "壹条杠数字资产分享中心更新日志：记录数字资产的新增与删除。"
+
+    jsonld = json.dumps({
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "更新日志",
+        "description": description,
+        "url": url,
+        "breadcrumb": {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "首页", "item": DOMAIN + "/"},
+                {"@type": "ListItem", "position": 2, "name": "更新日志", "item": url},
+            ]
+        },
+        "isPartOf": {"@type": "WebSite", "name": "壹条杠数字资产分享中心", "url": DOMAIN}
+    }, ensure_ascii=False)
+
+    tree_html = render_tree_py(tree, None)
+    content_html = render_changelog_py(entries, total)
+
+    preload_state = json.dumps(
+        {"treeData": tree, "total_resources": total, "changelog": {"entries": entries}},
+        ensure_ascii=False
+    )
+
+    html = index_html
+
+    html = re.sub(r'<title>.*?</title>', lambda _: f'<title>{title}</title>', html)
+    html = re.sub(r'<meta name="description" content="[^"]*"',
+                  lambda _: f'<meta name="description" content="{escape(description)}"', html)
+    html = re.sub(r'<meta property="og:title" content="[^"]*"',
+                  lambda _: f'<meta property="og:title" content="{title}"', html)
+    html = re.sub(r'<meta property="og:description" content="[^"]*"',
+                  lambda _: f'<meta property="og:description" content="{escape(description)}"', html)
+    html = re.sub(r'<meta property="og:url" content="[^"]*"',
+                  lambda _: f'<meta property="og:url" content="{url}"', html)
+    html = re.sub(r'<meta name="twitter:title" content="[^"]*"',
+                  lambda _: f'<meta name="twitter:title" content="{title}"', html)
+    html = re.sub(r'<meta name="twitter:description" content="[^"]*"',
+                  lambda _: f'<meta name="twitter:description" content="{escape(description)}"', html)
+
+    if '<link rel="canonical"' in html:
+        html = re.sub(r'<link rel="canonical"[^>]*>', lambda _: f'<link rel="canonical" href="{url}">', html)
+    else:
+        html = html.replace('</head>', f'<link rel="canonical" href="{url}">\n</head>')
+
+    inject = f'''<script>window.__PRELOADED_STATE__ = {preload_state};</script>
+<script type="application/ld+json">{jsonld}</script>
+'''
+    html = html.replace('</head>', inject + '</head>')
+
+    html = html.replace(
+        '<ul class="tree tree-root" id="treeRoot"><!-- JS 注入 --></ul>',
+        f'<ul class="tree tree-root" id="treeRoot">{tree_html}</ul>'
+    )
+    html = html.replace(
+        '<ul id="treeRoot"></ul>',
+        f'<ul id="treeRoot">{tree_html}</ul>'
+    )
+    html = re.sub(
+        r'<section class="content" id="contentArea">\s*<!-- JS 注入 -->\s*</section>',
+        lambda _: f'<section class="content" id="contentArea">{content_html}</section>',
+        html, count=1
+    )
+    html = html.replace(
+        '<div id="contentArea"></div>',
+        f'<div id="contentArea">{content_html}</div>'
+    )
+    html = html.replace(
+        "const TREE_DATA_URL = 'public/resources.json'",
+        "const TREE_DATA_URL = '../../public/resources.json'"
+    )
+    html = html.replace(
+        "const CHANGELOG_DATA_URL = 'public/changelog.json'",
+        "const CHANGELOG_DATA_URL = '../../public/changelog.json'"
+    )
+
+    hydrate_script = '''
+<script>
+// Hydrate：如果有预加载 state，跳过 fetch + 首次 render
+(function(){
+  if (window.__PRELOADED_STATE__) {
+    const s = window.__PRELOADED_STATE__;
+    const _origFetch = window.fetch;
+    window.fetch = function(url) {
+      if (typeof url === 'string' && url.includes('resources.json')) {
+        return Promise.resolve({
+          ok: true,
+          json: () => Promise.resolve({
+            category_tree: s.treeData,
+            total_resources: s.total_resources || 0,
+            generated_at: ''
+          })
+        });
+      }
+      return _origFetch.apply(this, arguments);
+    };
+  }
+})();
+</script>
+'''
+    html = html.replace('<script>', hydrate_script + '<script>', 1)
+
+    # 预渲染侧栏统计数字
+    html = html.replace('<strong id="totalCount">—</strong>', f'<strong id="totalCount">{total}</strong>')
+    html = html.replace('<strong id="catCount">—</strong>', f'<strong id="catCount">{count_cats_py(tree)}</strong>')
 
     return html
 
@@ -643,7 +817,7 @@ def main():
     for node, ancestors in all_nodes:
         token = node['node_token']
         # 生成 HTML
-        html = generate_node_html(node, ancestors, index_html, tree)
+        html = generate_node_html(node, ancestors, index_html, tree, total)
         # 写入 public/n/{token}/index.html
         out_dir = os.path.join(n_dir, token)
         os.makedirs(out_dir, exist_ok=True)
@@ -658,11 +832,29 @@ def main():
 
     print(f'✅ 生成 {generated} 个静态页面, 失败 {errors}')
 
+    # ========== 更新日志页 /changelog/ ==========
+    print('📝 生成更新日志页 /changelog/ ...')
+    changelog_entries = []
+    cl_path = os.path.join(PUBLIC, 'changelog.json')
+    if os.path.exists(cl_path):
+        try:
+            with open(cl_path, 'r', encoding='utf-8') as f:
+                changelog_entries = json.load(f).get('entries', [])
+        except Exception as e:
+            print(f'  ⚠️ changelog.json 读取失败: {e}')
+    cl_dir = os.path.join(ROOT, 'changelog')
+    os.makedirs(cl_dir, exist_ok=True)
+    cl_html = generate_changelog_html(index_html, tree, changelog_entries, total)
+    with open(os.path.join(cl_dir, 'index.html'), 'w', encoding='utf-8') as f:
+        f.write(cl_html)
+    print(f'  ✅ changelog/index.html（{len(changelog_entries)} 条记录）')
+
     # ========== sitemap.xml ==========
     print('📝 生成 sitemap.xml ...')
     sitemap_urls = []
     # 首页
     sitemap_urls.append((DOMAIN + '/', '1.0', 'daily'))
+    sitemap_urls.append((DOMAIN + '/changelog/', '0.7', 'daily'))
     for node, ancestors in all_nodes:
         url = f"{DOMAIN}/n/{node['node_token']}/"
         depth = node.get('depth', 0)
@@ -704,6 +896,7 @@ def main():
     robots = f'''User-agent: *
 Allow: /
 Allow: /n/
+Allow: /changelog/
 Allow: /search
 Disallow: /*.json$
 Disallow: /*.png$
@@ -759,6 +952,7 @@ Allow: /
 
 # Content source is Feishu wiki, but static pages are generated for AI indexing
 Content: Resources curated from Feishu knowledge base
+Changelog: {DOMAIN}/changelog/
 Sitemap: {DOMAIN}/sitemap.xml
 
 # Please attribute when referencing content from this site

@@ -145,6 +145,14 @@ button{font-family:inherit;cursor:pointer}
   font-size:12px;color:var(--ink-soft);font-family:var(--mono);
 }
 .tree-summary strong{color:var(--accent);font-weight:500}
+.changelog-link{
+  display:flex;align-items:center;gap:8px;margin:0 14px 14px;padding:9px 12px;
+  border:1px solid var(--border);border-radius:6px;background:var(--surface);
+  font-size:12.5px;color:var(--ink-soft);text-decoration:none;font-family:var(--mono);
+  transition:.15s;cursor:pointer;
+}
+.changelog-link:hover{color:var(--accent);border-color:var(--accent)}
+.changelog-link .cl-arrow{margin-left:auto;font-size:11px;color:var(--ink-faint)}
 
 /* ========= 右侧内容区 ========= */
 .content{padding:36px 48px;background:var(--surface);overflow-y:auto;min-height:calc(100vh - 68px)}
@@ -241,6 +249,26 @@ button{font-family:inherit;cursor:pointer}
 .footer .beian{margin-top:4px}
 .footer .beian a{color:var(--ink-soft);border-bottom:1px dashed var(--ink-faint)}
 
+/* ========= 更新日志 ========= */
+.breadcrumb a{color:var(--ink-faint);text-decoration:none}
+.breadcrumb a:hover{color:var(--accent)}
+.cl-entry{padding:16px 18px;margin-bottom:14px;border:1px solid var(--border);border-radius:8px;background:var(--surface)}
+.cl-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.cl-date{font-family:var(--mono);font-size:12px;color:var(--ink-soft)}
+.cl-delta{font-family:var(--mono);font-size:11px;color:var(--ink-soft);background:var(--bg);border-radius:4px;padding:2px 8px}
+.cl-delta b{color:var(--accent);font-weight:600}
+.cl-items{list-style:none;margin:0;padding:0}
+.cl-item{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;padding:7px 0;border-top:1px dashed var(--border);font-size:14px;line-height:1.5}
+.cl-item:first-child{border-top:none;padding-top:2px}
+.cl-tag{font-family:var(--mono);font-size:11px;padding:1px 6px;border-radius:3px;flex-shrink:0}
+.cl-item.add .cl-tag{background:var(--accent-soft);color:var(--accent)}
+.cl-item.del .cl-tag{background:rgba(53,49,42,.06);color:var(--ink-faint)}
+.cl-item .cl-title{color:var(--ink)}
+.cl-item a.cl-title{color:var(--accent-ink);text-decoration:none;border-bottom:1px dashed var(--accent)}
+.cl-item a.cl-title:hover{color:var(--accent)}
+.cl-item.del .cl-title{color:var(--ink-faint);text-decoration:line-through}
+.cl-path{font-family:var(--mono);font-size:11px;color:var(--ink-faint)}
+
 /* ========= 响应式 ========= */
 @media(max-width:768px){
   .main{grid-template-columns:1fr}
@@ -287,6 +315,10 @@ button{font-family:inherit;cursor:pointer}
       <input id="searchInput" class="search-input" type="text" placeholder="搜索资源 / 技能 / 工具…" autocomplete="off">
       <button id="searchClear" class="search-clear" style="display:none" title="清除">×</button>
     </div>
+    <a class="changelog-link" id="changelogLink" href="/changelog/">
+      <span>更新日志 · Changelog</span>
+      <span class="cl-arrow">→</span>
+    </a>
     <ul class="tree tree-root" id="treeRoot"><!-- JS 注入 --></ul>
 
   </aside>
@@ -311,6 +343,7 @@ button{font-family:inherit;cursor:pointer}
 <script>
 /* ========= 数据加载 ========= */
 const TREE_DATA_URL = 'public/resources.json';
+const CHANGELOG_DATA_URL = 'public/changelog.json';
 let treeData = null;
 let userData = null;
 let allFlat = [];  // 拍平所有节点，方便查找
@@ -464,6 +497,11 @@ function handleRoute() {
       return true;
     }
   }
+  // 更新日志
+  if (path === '/changelog') {
+    showChangelog();
+    return true;
+  }
   // 搜索路由
   if (path === '/search') {
     const q = new URLSearchParams(location.search).get('q');
@@ -595,6 +633,62 @@ function selectNode(node) {
     });
   });
 }
+
+/* ========= 更新日志 ========= */
+let changelogCache = null;
+function loadChangelog(cb) {
+  if (changelogCache) return cb(changelogCache);
+  const pre = window.__PRELOADED_STATE__;
+  if (pre && pre.changelog) { changelogCache = pre.changelog; return cb(changelogCache); }
+  fetch(CHANGELOG_DATA_URL).then(r => r.json()).then(d => { changelogCache = d; cb(d); })
+    .catch(() => { changelogCache = { entries: [] }; cb(changelogCache); });
+}
+function renderChangelogHtml(data) {
+  const entries = (data && data.entries) || [];
+  const header = `<nav class="breadcrumb"><a href="/">首页</a> <span class="sep">›</span> <span>更新日志</span></nav>
+    <div class="node-header">
+      <h1 class="node-title-lg">更新日志</h1>
+      <div class="node-meta"><span class="pill">共 ${entries.length} 条记录</span></div>
+    </div>`;
+  if (!entries.length) {
+    return header + '<div class="empty-state"><div class="big">∅</div>暂无更新记录，下次同步开始记录</div>';
+  }
+  const rows = entries.map(e => {
+    const diff = (e.total_after || 0) - (e.total_before || 0);
+    const diffStr = diff >= 0 ? `+${diff}` : `${diff}`;
+    const items = [
+      ...(e.added || []).map(a => `<li class="cl-item add"><span class="cl-tag">+ 新增</span><a class="cl-title" href="/n/${a.node_token}/">${escapeHtml(a.title)}</a><span class="cl-path">${escapeHtml(a.path || '')}</span></li>`),
+      ...(e.removed || []).map(r => `<li class="cl-item del"><span class="cl-tag">− 删除</span><span class="cl-title">${escapeHtml(r.title)}</span><span class="cl-path">${escapeHtml(r.path || '')}</span></li>`)
+    ].join('');
+    return `<div class="cl-entry">
+      <div class="cl-head"><span class="cl-date">${escapeHtml(e.date || '')}</span><span class="cl-delta">${e.total_before} → ${e.total_after} <b>${diffStr}</b></span></div>
+      <ul class="cl-items">${items}</ul>
+    </div>`;
+  }).join('');
+  return header + rows;
+}
+function showChangelog(push) {
+  const url = '/changelog/';
+  if (push && location.pathname !== url) history.pushState({ changelog: true }, '', url);
+  document.title = '数字资产更新日志 · 壹条杠';
+  const desc = '壹条杠数字资产分享中心更新日志：记录数字资产的新增与删除。';
+  updateMeta('description', desc);
+  updateMeta('og:title', '数字资产更新日志 · 壹条杠');
+  updateMeta('og:description', desc);
+  updateMeta('og:url', `${location.origin}/changelog/`);
+  updateMeta('twitter:title', '数字资产更新日志 · 壹条杠');
+  updateMeta('twitter:description', desc);
+  setCanonical(`${location.origin}/changelog/`);
+  document.querySelectorAll('.node-row.active').forEach(r => r.classList.remove('active'));
+  loadChangelog(data => {
+    const area = document.getElementById('contentArea');
+    if (area) area.innerHTML = renderChangelogHtml(data);
+  });
+}
+(function bindChangelogLink() {
+  const link = document.getElementById('changelogLink');
+  if (link) link.addEventListener('click', e => { e.preventDefault(); showChangelog(true); });
+})();
 
 /* ========= 辅助 ========= */
 function buildBreadcrumb(node) {
