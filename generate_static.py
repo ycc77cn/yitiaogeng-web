@@ -575,14 +575,7 @@ def generate_node_html(node, ancestors, index_html, tree, total=0):
     )
 
     # 9. 把 resources.json / changelog.json 路径改成相对的（n/xxx/ 在下一级）
-    html = html.replace(
-        "const TREE_DATA_URL = 'public/resources.json'",
-        "const TREE_DATA_URL = '../../public/resources.json'"
-    )
-    html = html.replace(
-        "const CHANGELOG_DATA_URL = 'public/changelog.json'",
-        "const CHANGELOG_DATA_URL = '../../public/changelog.json'"
-    )
+    # 数据 URL 已在 index.html 中写为根绝对路径（/public/...），静态页在任意层级都能用
 
     # 10. 注入 hydrate script（让 SPA JS 检测到预加载就跳过 fetch）
     hydrate_script = '''
@@ -728,14 +721,6 @@ def generate_changelog_html(index_html, tree, entries, total=0):
     html = html.replace(
         '<div id="contentArea"></div>',
         f'<div id="contentArea">{content_html}</div>'
-    )
-    html = html.replace(
-        "const TREE_DATA_URL = 'public/resources.json'",
-        "const TREE_DATA_URL = '../../public/resources.json'"
-    )
-    html = html.replace(
-        "const CHANGELOG_DATA_URL = 'public/changelog.json'",
-        "const CHANGELOG_DATA_URL = '../../public/changelog.json'"
     )
 
     hydrate_script = '''
