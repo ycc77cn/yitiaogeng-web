@@ -1,3 +1,32 @@
 {
-  "entries": []
+  "entries": [
+    {
+      "date": "2026-12-25 18:34:49",
+      "total_before": 1068,
+      "total_after": 1072,
+      "added": [
+        {
+          "title": "GitHub - wesmar/kvc: 内核级权限绕过工具 — DSE 绕过 / PPL 操纵 / LSASS 内存转储",
+          "path": "软件程序 / 网安工具 / 漏洞利用工具 / GitHub - wesmar/kvc: 内核级权限绕过工具 — DSE 绕过 / PPL 操纵 / LSASS 内存转储",
+          "node_token": "LIEZwRX0JiBNk6kfvVnczNMAnEe"
+        },
+        {
+          "title": "取证工具",
+          "path": "软件程序 / 网安工具 / 取证工具",
+          "node_token": "WzdVw5DNrigIUrkSP8ccR1lEn1g"
+        },
+        {
+          "title": "GitHub - wesmar/KvcForensic: LSASS Minidump 凭据提取工具 — 支持 Win11 24H2/25H2/26H1 与 Server 2025",
+          "path": "软件程序 / 网安工具 / 取证工具 / GitHub - wesmar/KvcForensic: LSASS Minidump 凭据提取工具 — 支持 Win11 24H2/25H2/26H1 与 Server 2025",
+          "node_token": "CG9Jw36RviDHWik7DOjcqh9tn9f"
+        },
+        {
+          "title": "强盗skill - book-to-skill — 把书和文档炼成 Agent Skill，别人十年的经验装进你的 AI",
+          "path": "软件程序 / AI工具 / AI_Skills / 强盗skill - book-to-skill — 把书和文档炼成 Agent Skill，别人十年的经验装进你的 AI",
+          "node_token": "XecDwD0T6iDIQCkRsA7c8YpFn5c"
+        }
+      ],
+      "removed": []
+    }
+  ]
 }
