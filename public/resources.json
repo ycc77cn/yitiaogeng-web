@@ -1,7 +1,7 @@
 {
   "space_id": "7716500547204828356",
-  "generated_at": "2026-12-23 16:33:27",
-  "total_resources": 1068,
+  "generated_at": "2026-12-25 18:34:49",
+  "total_resources": 1072,
   "category_tree": [
     {
       "title": "软件程序",
@@ -5442,9 +5442,21 @@
                   "children": [],
                   "doc_count": 1,
                   "url": "https://z17gtemh0z6.feishu.cn/wiki/TXHhwQyvKipHgSkYnsDci58Xnnf"
+                },
+                {
+                  "title": "GitHub - wesmar/kvc: 内核级权限绕过工具 — DSE 绕过 / PPL 操纵 / LSASS 内存转储",
+                  "node_token": "LIEZwRX0JiBNk6kfvVnczNMAnEe",
+                  "node_type": "origin",
+                  "obj_type": "docx",
+                  "obj_token": "PGkydAdtqozGWtxkfducwbjQnfh",
+                  "depth": 3,
+                  "has_child": false,
+                  "children": [],
+                  "doc_count": 1,
+                  "url": "https://z17gtemh0z6.feishu.cn/wiki/LIEZwRX0JiBNk6kfvVnczNMAnEe"
                 }
               ],
-              "doc_count": 66,
+              "doc_count": 67,
               "url": "https://z17gtemh0z6.feishu.cn/wiki/AqUaw6KxviHerqkneqOcK0jBnQc"
             },
             {
@@ -7192,9 +7204,34 @@
               "children": [],
               "doc_count": 1,
               "url": "https://z17gtemh0z6.feishu.cn/wiki/Sx74wMjSQiMuDbkFQExccX1Xn5g"
+            },
+            {
+              "title": "取证工具",
+              "node_token": "WzdVw5DNrigIUrkSP8ccR1lEn1g",
+              "node_type": "origin",
+              "obj_type": "docx",
+              "obj_token": "T75ldJoZpoIKNhxoC8tcknIRnfd",
+              "depth": 2,
+              "has_child": true,
+              "children": [
+                {
+                  "title": "GitHub - wesmar/KvcForensic: LSASS Minidump 凭据提取工具 — 支持 Win11 24H2/25H2/26H1 与 Server 2025",
+                  "node_token": "CG9Jw36RviDHWik7DOjcqh9tn9f",
+                  "node_type": "origin",
+                  "obj_type": "docx",
+                  "obj_token": "TAFCdh6XwoOr0cxpcSAcqfQOnee",
+                  "depth": 3,
+                  "has_child": false,
+                  "children": [],
+                  "doc_count": 1,
+                  "url": "https://z17gtemh0z6.feishu.cn/wiki/CG9Jw36RviDHWik7DOjcqh9tn9f"
+                }
+              ],
+              "doc_count": 2,
+              "url": "https://z17gtemh0z6.feishu.cn/wiki/WzdVw5DNrigIUrkSP8ccR1lEn1g"
             }
           ],
-          "doc_count": 303,
+          "doc_count": 306,
           "url": "https://z17gtemh0z6.feishu.cn/wiki/Qob7w2IXGiOCMukKd7ycOw6nndg"
         },
         {
@@ -8378,9 +8415,21 @@
                   "children": [],
                   "doc_count": 1,
                   "url": "https://z17gtemh0z6.feishu.cn/wiki/EaTPwlkyxi3iGukvglccUwJln7f"
+                },
+                {
+                  "title": "强盗skill - book-to-skill — 把书和文档炼成 Agent Skill，别人十年的经验装进你的 AI",
+                  "node_token": "XecDwD0T6iDIQCkRsA7c8YpFn5c",
+                  "node_type": "origin",
+                  "obj_type": "docx",
+                  "obj_token": "J3NPdcO8uoJrcpxCxy7cFWA8n5f",
+                  "depth": 3,
+                  "has_child": false,
+                  "children": [],
+                  "doc_count": 1,
+                  "url": "https://z17gtemh0z6.feishu.cn/wiki/XecDwD0T6iDIQCkRsA7c8YpFn5c"
                 }
               ],
-              "doc_count": 98,
+              "doc_count": 99,
               "url": "https://z17gtemh0z6.feishu.cn/wiki/ULFzwv5kuikT5IkNr6qc1DwenAe"
             },
             {
@@ -8617,7 +8666,7 @@
               "url": "https://z17gtemh0z6.feishu.cn/wiki/Uj3ywvS0AiwamLkid03cR1pXnth"
             }
           ],
-          "doc_count": 118,
+          "doc_count": 119,
           "url": "https://z17gtemh0z6.feishu.cn/wiki/XB4ZwAsusiWUuEkPXjjcl6CJnwi"
         },
         {
@@ -8717,7 +8766,7 @@
           "url": "https://z17gtemh0z6.feishu.cn/wiki/AXvBwFsB5i50KSkkYHAcUoezn1d"
         }
       ],
-      "doc_count": 723,
+      "doc_count": 727,
       "url": "https://z17gtemh0z6.feishu.cn/wiki/L7VHw5bjqit013kW06kcmJganWd"
     },
     {
