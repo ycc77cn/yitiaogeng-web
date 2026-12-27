@@ -1,6 +1,19 @@
 {
   "entries": [
     {
+      "date": "2026-12-27 22:15:47",
+      "total_before": 1072,
+      "total_after": 1073,
+      "added": [
+        {
+          "title": "writing-dna-skill — 把任意写作风格蒸馏成 Agent Skill",
+          "node_token": "BmJBwUEsci1TmHkRr0hc7YTPncc",
+          "path": "软件程序 / AI工具 / AI_Skills / writing-dna-skill — 把任意写作风格蒸馏成 Agent Skill"
+        }
+      ],
+      "removed": []
+    },
+    {
       "date": "2026-12-25 18:34:49",
       "total_before": 1068,
       "total_after": 1072,

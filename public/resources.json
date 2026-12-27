@@ -1,7 +1,7 @@
 {
   "space_id": "7716500547204828356",
-  "generated_at": "2026-12-25 18:34:49",
-  "total_resources": 1072,
+  "generated_at": "2026-12-27 22:15:47",
+  "total_resources": 1073,
   "category_tree": [
     {
       "title": "软件程序",
@@ -8427,9 +8427,21 @@
                   "children": [],
                   "doc_count": 1,
                   "url": "https://z17gtemh0z6.feishu.cn/wiki/XecDwD0T6iDIQCkRsA7c8YpFn5c"
+                },
+                {
+                  "title": "writing-dna-skill — 把任意写作风格蒸馏成 Agent Skill",
+                  "node_token": "BmJBwUEsci1TmHkRr0hc7YTPncc",
+                  "node_type": "origin",
+                  "obj_type": "docx",
+                  "obj_token": "XvEqdf8XKo6N2FxqkMNcn9imn1c",
+                  "depth": 3,
+                  "has_child": false,
+                  "children": [],
+                  "doc_count": 1,
+                  "url": "https://z17gtemh0z6.feishu.cn/wiki/BmJBwUEsci1TmHkRr0hc7YTPncc"
                 }
               ],
-              "doc_count": 99,
+              "doc_count": 100,
               "url": "https://z17gtemh0z6.feishu.cn/wiki/ULFzwv5kuikT5IkNr6qc1DwenAe"
             },
             {
@@ -8666,7 +8678,7 @@
               "url": "https://z17gtemh0z6.feishu.cn/wiki/Uj3ywvS0AiwamLkid03cR1pXnth"
             }
           ],
-          "doc_count": 119,
+          "doc_count": 120,
           "url": "https://z17gtemh0z6.feishu.cn/wiki/XB4ZwAsusiWUuEkPXjjcl6CJnwi"
         },
         {
@@ -8766,7 +8778,7 @@
           "url": "https://z17gtemh0z6.feishu.cn/wiki/AXvBwFsB5i50KSkkYHAcUoezn1d"
         }
       ],
-      "doc_count": 727,
+      "doc_count": 728,
       "url": "https://z17gtemh0z6.feishu.cn/wiki/L7VHw5bjqit013kW06kcmJganWd"
     },
     {
