@@ -1,7 +1,7 @@
 {
   "space_id": "7716500547204828356",
-  "generated_at": "2026-12-27 22:15:47",
-  "total_resources": 1073,
+  "generated_at": "2026-12-28 16:46:37",
+  "total_resources": 1074,
   "category_tree": [
     {
       "title": "软件程序",
@@ -11235,9 +11235,21 @@
               "children": [],
               "doc_count": 1,
               "url": "https://z17gtemh0z6.feishu.cn/wiki/D5s7wXbAfiC2oUkS1pacajvdn8f"
+            },
+            {
+              "title": "CRTP红队培训 — Active Directory 红队攻防全套课程（视频+课件+实验手册+工具）",
+              "node_token": "H9LywOGYZiY3gAk0i02cfRa0nhb",
+              "node_type": "origin",
+              "obj_type": "docx",
+              "obj_token": "DGJsdBYgIoN3z7xkDXNcrnEvntd",
+              "depth": 2,
+              "has_child": false,
+              "children": [],
+              "doc_count": 1,
+              "url": "https://z17gtemh0z6.feishu.cn/wiki/H9LywOGYZiY3gAk0i02cfRa0nhb"
             }
           ],
-          "doc_count": 134,
+          "doc_count": 135,
           "url": "https://z17gtemh0z6.feishu.cn/wiki/Hhoyw3vtFiu4oMkPLl8cTagTnjc"
         },
         {
@@ -11677,7 +11689,7 @@
           "url": "https://z17gtemh0z6.feishu.cn/wiki/RKnZw5vfHim08Bknhc1cc3NbnCc"
         }
       ],
-      "doc_count": 241,
+      "doc_count": 242,
       "url": "https://z17gtemh0z6.feishu.cn/wiki/CROwwfQFniBaZqkzIPCcWR50ntg"
     },
     {

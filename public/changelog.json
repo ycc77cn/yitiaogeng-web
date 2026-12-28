@@ -1,6 +1,19 @@
 {
   "entries": [
     {
+      "date": "2026-12-28 16:46:37",
+      "total_before": 1073,
+      "total_after": 1074,
+      "added": [
+        {
+          "title": "CRTP红队培训 — Active Directory 红队攻防全套课程（视频+课件+实验手册+工具）",
+          "node_token": "H9LywOGYZiY3gAk0i02cfRa0nhb",
+          "path": "教程学习 / 网络安全 / CRTP红队培训 — Active Directory 红队攻防全套课程（视频+课件+实验手册+工具）"
+        }
+      ],
+      "removed": []
+    },
+    {
       "date": "2026-12-27 22:15:47",
       "total_before": 1072,
       "total_after": 1073,
