@@ -1,6 +1,19 @@
 {
   "entries": [
     {
+      "date": "2026-12-30 23:19:45",
+      "total_before": 1074,
+      "total_after": 1075,
+      "added": [
+        {
+          "title": "AIRI — 开源 AI 电子老婆，复刻 Neuro-sama 的桌面虚拟伴侣",
+          "node_token": "BkJtwKgRdiMaB3kSt6hchbwUnYc",
+          "path": "软件程序 / AI工具 / AIRI — 开源 AI 电子老婆，复刻 Neuro-sama 的桌面虚拟伴侣"
+        }
+      ],
+      "removed": []
+    },
+    {
       "date": "2026-12-28 16:46:37",
       "total_before": 1073,
       "total_after": 1074,

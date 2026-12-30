@@ -1,7 +1,7 @@
 {
   "space_id": "7716500547204828356",
-  "generated_at": "2026-12-28 16:46:37",
-  "total_resources": 1074,
+  "generated_at": "2026-12-30 23:19:45",
+  "total_resources": 1075,
   "category_tree": [
     {
       "title": "软件程序",
@@ -8676,9 +8676,21 @@
               "children": [],
               "doc_count": 1,
               "url": "https://z17gtemh0z6.feishu.cn/wiki/Uj3ywvS0AiwamLkid03cR1pXnth"
+            },
+            {
+              "title": "AIRI — 开源 AI 电子老婆，复刻 Neuro-sama 的桌面虚拟伴侣",
+              "node_token": "BkJtwKgRdiMaB3kSt6hchbwUnYc",
+              "node_type": "origin",
+              "obj_type": "docx",
+              "obj_token": "HTFHdUnkIoAQOJxSeVbcErxtnse",
+              "depth": 2,
+              "has_child": false,
+              "children": [],
+              "doc_count": 1,
+              "url": "https://z17gtemh0z6.feishu.cn/wiki/BkJtwKgRdiMaB3kSt6hchbwUnYc"
             }
           ],
-          "doc_count": 120,
+          "doc_count": 121,
           "url": "https://z17gtemh0z6.feishu.cn/wiki/XB4ZwAsusiWUuEkPXjjcl6CJnwi"
         },
         {
@@ -8778,7 +8790,7 @@
           "url": "https://z17gtemh0z6.feishu.cn/wiki/AXvBwFsB5i50KSkkYHAcUoezn1d"
         }
       ],
-      "doc_count": 728,
+      "doc_count": 729,
       "url": "https://z17gtemh0z6.feishu.cn/wiki/L7VHw5bjqit013kW06kcmJganWd"
     },
     {
