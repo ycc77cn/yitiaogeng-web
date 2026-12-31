@@ -1,7 +1,7 @@
 {
   "space_id": "7716500547204828356",
-  "generated_at": "2026-12-30 23:19:45",
-  "total_resources": 1075,
+  "generated_at": "2026-12-31 15:54:26",
+  "total_resources": 1076,
   "category_tree": [
     {
       "title": "软件程序",
@@ -11259,9 +11259,21 @@
               "children": [],
               "doc_count": 1,
               "url": "https://z17gtemh0z6.feishu.cn/wiki/H9LywOGYZiY3gAk0i02cfRa0nhb"
+            },
+            {
+              "title": "SOC专业分析师 — SOC 分析师入门课程 + 安全运营（SOC）书库",
+              "node_token": "QlDxwTU7siXbUIk5rovc22qjn3c",
+              "node_type": "origin",
+              "obj_type": "docx",
+              "obj_token": "RwbCdljlQoL4VjxE8aNcEyDRn0f",
+              "depth": 2,
+              "has_child": false,
+              "children": [],
+              "doc_count": 1,
+              "url": "https://z17gtemh0z6.feishu.cn/wiki/QlDxwTU7siXbUIk5rovc22qjn3c"
             }
           ],
-          "doc_count": 135,
+          "doc_count": 136,
           "url": "https://z17gtemh0z6.feishu.cn/wiki/Hhoyw3vtFiu4oMkPLl8cTagTnjc"
         },
         {
@@ -11701,7 +11713,7 @@
           "url": "https://z17gtemh0z6.feishu.cn/wiki/RKnZw5vfHim08Bknhc1cc3NbnCc"
         }
       ],
-      "doc_count": 242,
+      "doc_count": 243,
       "url": "https://z17gtemh0z6.feishu.cn/wiki/CROwwfQFniBaZqkzIPCcWR50ntg"
     },
     {

@@ -1,6 +1,19 @@
 {
   "entries": [
     {
+      "date": "2026-12-31 15:54:26",
+      "total_before": 1075,
+      "total_after": 1076,
+      "added": [
+        {
+          "title": "SOC专业分析师 — SOC 分析师入门课程 + 安全运营（SOC）书库",
+          "node_token": "QlDxwTU7siXbUIk5rovc22qjn3c",
+          "path": "教程学习 / 网络安全 / SOC专业分析师 — SOC 分析师入门课程 + 安全运营（SOC）书库"
+        }
+      ],
+      "removed": []
+    },
+    {
       "date": "2026-12-30 23:19:45",
       "total_before": 1074,
       "total_after": 1075,
